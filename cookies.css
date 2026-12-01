@@ -73,7 +73,7 @@ body:has(#cookie-notice:not([hidden])) .hero__content {
   padding-bottom: 200px;
 }
 
-body:has(.policy) .cookies:not([hidden]) {
+body:has(.page) .cookies:not([hidden]) {
   left: 0;
   right: 0;
   bottom: 0;
@@ -83,6 +83,6 @@ body:has(.policy) .cookies:not([hidden]) {
   border-bottom: 0;
 }
 
-body:has(#cookie-notice:not([hidden])) .policy {
+body:has(#cookie-notice:not([hidden])) .page {
   padding-bottom: 140px;
 }

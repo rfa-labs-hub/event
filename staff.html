@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Временный персонал — Событие</title>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cookies.css">
+  <script>
+    if (location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var nav = performance.getEntriesByType("navigation")[0];
+      if (!nav || nav.type === "navigate") {
+        history.scrollRestoration = "manual";
+        window.__pendingHash = location.hash;
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #ECECE6;
+      color: #2A3031;
+      font-family: Manrope, sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    .staff {
+      width: min(1120px, calc(100% - 80px));
+      margin: 0 auto;
+      padding: 40px 0 80px;
+    }
+
+    .staff__back {
+      color: #5C6364;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .staff__back:hover {
+      color: #E10B32;
+    }
+
+    .staff__card {
+      margin-top: 28px;
+      padding: 36px;
+      background: #fff;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Unbounded, sans-serif;
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #1A1A1A;
+    }
+
+    .staff__lead {
+      max-width: 38em;
+      margin: 14px 0 0;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .staff__label {
+      margin: 32px 0 0;
+      color: #E10B32;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .staff__list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .staff__item {
+      padding-left: 16px;
+      border-left: 1px solid rgba(225, 11, 50, 0.35);
+    }
+
+    .staff__num {
+      display: block;
+      color: #E10B32;
+      font-family: Unbounded, sans-serif;
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    h2 {
+      margin: 14px 0 0;
+      color: #1A1A1A;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .staff__item p {
+      margin: 8px 0 0;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      margin-top: 36px;
+      padding: 0 22px;
+      background: #E10B32;
+      color: #fff;
+      font: 600 15px/1 Manrope, sans-serif;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #c40a2b;
+    }
+
+    .btn:focus-visible,
+    .staff__back:focus-visible {
+      outline: 2px solid #E10B32;
+      outline-offset: 3px;
+    }
+
+    #hostess {
+      scroll-margin-top: 24px;
+    }
+
+    @media (max-width: 960px) {
+      .staff {
+        width: min(1120px, calc(100% - 32px));
+        padding-bottom: 48px;
+      }
+
+      .staff__card {
+        padding: 22px 18px;
+      }
+
+      .staff__list {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="staff page">
+    <a class="staff__back" href="index.html">На главную</a>
+    <div class="staff__card">
+      <h1>Временный персонал</h1>
+      <p class="staff__lead">Сейчас на площадку выводим хостес. Число и задачи собираем под формат: от встречи у входа до стойки на площадке.</p>
+      <p class="staff__label" id="hostess">Хостес</p>
+      <ol class="staff__list">
+        <li class="staff__item">
+          <span class="staff__num">01</span>
+          <h2>Встреча</h2>
+          <p>Встречают гостей у входа, держат гардероб и welcome-зону.</p>
+        </li>
+        <li class="staff__item">
+          <span class="staff__num">02</span>
+          <h2>Регистрация</h2>
+          <p>Списки, бейджи и стойка на выставке, форуме и конференции.</p>
+        </li>
+        <li class="staff__item">
+          <span class="staff__num">03</span>
+          <h2>Рассадка</h2>
+          <p>Провожают к месту на корпоративе, ужине и свадьбе.</p>
+        </li>
+        <li class="staff__item">
+          <span class="staff__num">04</span>
+          <h2>Площадка</h2>
+          <p>Подсказывают зоны, когда день идёт не одним залом.</p>
+        </li>
+      </ol>
+      <a class="btn" href="index.html?event=Хостес#request">Обсудить хостес</a>
+    </div>
+  </main>
+  <div class="cookies" id="cookie-notice" hidden>
+    <p>Сайт использует cookie Яндекс Метрики, чтобы видеть визиты и открытые разделы. Без согласия счётчик не включается. <a href="policy.html#cookies">Подробнее</a></p>
+    <div class="cookies__actions">
+      <button class="cookies__reject" type="button" id="cookies-reject">Отказаться</button>
+      <button class="cookies__accept" type="button" id="cookies-accept">Принять</button>
+    </div>
+  </div>
+  <script src="cookies.js"></script>
+  <script src="scroll.js"></script>
+</body>
+</html>

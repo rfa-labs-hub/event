@@ -10,6 +10,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="cookies.css">
+  <script>
+    if (location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var nav = performance.getEntriesByType("navigation")[0];
+      if (!nav || nav.type === "navigate") {
+        history.scrollRestoration = "manual";
+        window.__pendingHash = location.hash;
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    }
+  </script>
   <style>
     *,
     *::before,
@@ -24,11 +34,30 @@
       --font-text: "Manrope", sans-serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
     html,
     body {
       height: 100%;
       background: #000;
       font-family: var(--font-text);
+    }
+
+    #top,
+    #how,
+    #timing,
+    #path,
+    #staff,
+    #lead {
+      scroll-margin-top: 24px;
     }
 
     .hero {
@@ -435,7 +464,7 @@
       top: 0;
       left: 0;
       right: 0;
-      z-index: 2;
+      z-index: 3;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -961,6 +990,46 @@
       margin-top: 36px;
     }
 
+    .staff-teaser {
+      background: #ECECE6;
+      color: #2A3031;
+      padding: 0 40px 80px;
+    }
+
+    .staff-teaser__inner {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .staff-teaser__card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      background: #fff;
+      padding: 36px;
+    }
+
+    .staff-teaser__title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.2vw, 46px);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #1A1A1A;
+    }
+
+    .staff-teaser__lead {
+      max-width: 36em;
+      margin-top: 12px;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .staff-teaser__cta {
+      flex: none;
+    }
+
     .invite {
       background: #E10B32;
       color: #fff;
@@ -1196,6 +1265,17 @@
         margin-top: 24px;
       }
 
+      .staff-teaser {
+        padding: 0 16px 48px;
+      }
+
+      .staff-teaser__card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+        padding: 22px 18px;
+      }
+
       .invite {
         padding: 40px 16px 28px;
       }
@@ -1217,7 +1297,7 @@
   </style>
 </head>
 <body>
-  <section class="hero" aria-label="Главный экран">
+  <section class="hero" id="top" aria-label="Главный экран">
     <video
       class="hero__video"
       autoplay
@@ -1230,7 +1310,7 @@
     </video>
     <div class="hero__shade" aria-hidden="true"></div>
     <header class="nav">
-      <a class="nav__logo-link" href="/" aria-label="Событие — на главную">
+      <a class="nav__logo-link" href="#top" aria-label="Событие — на главную">
         <img class="nav__logo" src="images/logo-nav.png" alt="Событие, event-агентство">
       </a>
     </header>
@@ -1494,6 +1574,17 @@
       </div>
     </div>
   </section>
+  <section class="staff-teaser" id="staff" aria-label="Временный персонал">
+    <div class="staff-teaser__inner">
+      <div class="staff-teaser__card">
+        <div>
+          <h2 class="staff-teaser__title">Временный персонал</h2>
+          <p class="staff-teaser__lead">Выводим людей на день мероприятия. Сейчас это хостес: встреча, регистрация, рассадка и площадка.</p>
+        </div>
+        <a class="btn btn--primary staff-teaser__cta" href="staff.html">Подробнее</a>
+      </div>
+    </div>
+  </section>
   <section class="path" id="path" aria-label="Как всё происходит">
     <div class="path__inner">
       <div class="path__card">
@@ -1578,7 +1669,7 @@
         ></video>
       </div>
       <div class="footer__row">
-        <a class="footer__logo" href="/" aria-label="Событие — на главную">
+        <a class="footer__logo" href="#top" aria-label="Событие — на главную">
           <img src="images/logo-footer.png" alt="Событие, event-агентство">
         </a>
         <div>
@@ -1608,11 +1699,19 @@
     </div>
   </div>
   <script src="cookies.js"></script>
+  <script src="scroll.js"></script>
   <script>
     const requestForm = document.querySelector("#request");
+    function revealTarget(target) {
+      const rect = target.getBoundingClientRect();
+      const viewport = document.documentElement.clientHeight || window.innerHeight;
+      const visible = Math.min(rect.bottom, viewport) - Math.max(rect.top, 0);
+      if (visible < 120) window.eventScrollTo(target);
+    }
+
     document.querySelectorAll("[data-scroll-form]").forEach((button) => {
       button.addEventListener("click", () => {
-        requestForm.scrollIntoView({ behavior: "smooth", block: "center" });
+        window.eventScrollTo(requestForm);
         requestForm.querySelector("input").focus({ preventScroll: true });
       });
     });
@@ -1643,6 +1742,7 @@
         formatPanels.forEach((panel) => {
           panel.hidden = panel.id !== panelId;
         });
+        revealTarget(document.getElementById(panelId));
       });
     });
 
@@ -1658,6 +1758,7 @@
         timingTracks.forEach((track) => {
           track.hidden = track.id !== trackId;
         });
+        revealTarget(document.getElementById(trackId));
       });
     });
 
@@ -1794,10 +1895,18 @@
         requestForm.querySelector(".hero__form-fields").hidden = false;
         requestForm.querySelector(".hero__form-success").hidden = true;
         input.value = button.getAttribute("data-fill-event");
-        requestForm.scrollIntoView({ behavior: "smooth", block: "center" });
+        window.eventScrollTo(requestForm);
         input.focus({ preventScroll: true });
       });
     });
+
+    const presetEvent = new URLSearchParams(location.search).get("event");
+    if (presetEvent) {
+      const input = requestForm.querySelector("[name='event']");
+      requestForm.querySelector(".hero__form-fields").hidden = false;
+      requestForm.querySelector(".hero__form-success").hidden = true;
+      input.value = presetEvent;
+    }
   </script>
 </body>
 </html>
