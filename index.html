@@ -4,9 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Событие — event-агентство</title>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cookies.css">
   <style>
     *,
     *::before,
@@ -236,6 +239,29 @@
     .hero__form .btn {
       width: 100%;
       margin-top: 16px;
+    }
+
+    .hero__consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .hero__consent input {
+      width: 16px;
+      height: 16px;
+      margin-top: 1px;
+      flex: none;
+      accent-color: #E10B32;
+    }
+
+    .hero__consent a,
+    .invite__consent a {
+      color: #E10B32;
     }
 
     .hero__form-success {
@@ -1062,21 +1088,49 @@
     }
 
     .footer__bye {
+      position: relative;
       padding-bottom: 28px;
       border-bottom: 1px solid #D5D3CC;
       font-family: var(--font-display);
-      font-size: clamp(28px, 4vw, 52px);
+      font-size: clamp(40px, 11vw, 128px);
       font-weight: 500;
-      line-height: 1.1;
+      line-height: 0.96;
       letter-spacing: -0.03em;
       text-transform: uppercase;
-      color: #1A1A1A;
+    }
+
+    .footer__bye-canvas {
+      display: block;
+      width: 100%;
+      height: 1.15em;
+    }
+
+    .footer__bye-source {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 160px;
+      height: 90px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .footer__bye-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     .footer__row {
       display: grid;
-      grid-template-columns: 1.1fr 1fr 1fr;
-      gap: 28px;
+      grid-template-columns: auto 1.15fr 1fr 1.15fr;
+      gap: 28px 36px;
       align-items: start;
       margin-top: 28px;
     }
@@ -1105,11 +1159,21 @@
       color: #2A3031;
       font-size: 16px;
       font-weight: 600;
+      line-height: 1.4;
       text-decoration: none;
+      overflow-wrap: anywhere;
     }
 
     .footer__row a:not(.footer__logo):hover {
       color: #E10B32;
+    }
+
+    .footer__text {
+      margin-top: 8px;
+      color: #2A3031;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.45;
     }
 
     .footer a:focus-visible {
@@ -1215,6 +1279,10 @@
           <label class="hero__field">
             Ник в мессенджере
             <input type="text" name="messenger" autocomplete="off" required>
+          </label>
+          <label class="hero__consent">
+            <input type="checkbox" name="consent" required>
+            <span>Я согласен на обработку данных, чтобы со мной связались. <a href="policy.html">Политика</a></span>
           </label>
           <button type="submit" class="btn btn--primary">Оставить заявку</button>
         </div>
@@ -1486,7 +1554,7 @@
           </div>
           <label class="invite__consent">
             <input type="checkbox" name="consent" required>
-            <span>Я согласен на обработку данных, чтобы со мной связались</span>
+            <span>Я согласен на обработку данных, чтобы со мной связались. <a href="policy.html">Политика</a></span>
           </label>
           <button type="submit" class="btn btn--primary invite__submit">Отправить заявку</button>
         </div>
@@ -1496,24 +1564,50 @@
   </section>
   <footer class="footer">
     <div class="footer__inner">
-      <p class="footer__bye">Организацию берём на себя</p>
+      <div class="footer__bye">
+        <canvas class="footer__bye-canvas" width="1120" height="64" aria-hidden="true"></canvas>
+        <p class="footer__bye-text">Организацию берём на себя</p>
+        <video
+          class="footer__bye-source"
+          src="videos/org.mp4"
+          muted
+          loop
+          playsinline
+          autoplay
+          preload="auto"
+        ></video>
+      </div>
       <div class="footer__row">
         <a class="footer__logo" href="/" aria-label="Событие — на главную">
           <img src="images/logo-footer.png" alt="Событие, event-агентство">
         </a>
         <div>
-          <p class="footer__label">Разделы</p>
-          <a href="#how">Как проходят</a>
-          <a href="#timing">Как проходит день</a>
-          <a href="#path">Как всё происходит</a>
+          <p class="footer__label">Связаться</p>
+          <a href="tel:+79158867835">+7 (915) 886-78-35</a>
+          <a href="mailto:agency.event2026@mail.ru">agency.event2026@mail.ru</a>
         </div>
         <div>
-          <p class="footer__label">Заявка</p>
-          <a href="#lead">Оставить заявку</a>
+          <p class="footer__label">Адрес</p>
+          <p class="footer__text">г. Тамбов, ул. Ново-Стремянная, д.&nbsp;3А</p>
+        </div>
+        <div>
+          <p class="footer__label">Реквизиты</p>
+          <p class="footer__text">ИП Обухова Виктория Александровна</p>
+          <p class="footer__text">ИНН 682968998903</p>
+          <p class="footer__text">ОГРНИП 326680000008343</p>
+          <a href="policy.html">Политика обработки данных</a>
         </div>
       </div>
     </div>
   </footer>
+  <div class="cookies" id="cookie-notice" hidden>
+    <p>Сайт использует cookie Яндекс Метрики, чтобы видеть визиты и открытые разделы. Без согласия счётчик не включается. <a href="policy.html#cookies">Подробнее</a></p>
+    <div class="cookies__actions">
+      <button class="cookies__reject" type="button" id="cookies-reject">Отказаться</button>
+      <button class="cookies__accept" type="button" id="cookies-accept">Принять</button>
+    </div>
+  </div>
+  <script src="cookies.js"></script>
   <script>
     const requestForm = document.querySelector("#request");
     document.querySelectorAll("[data-scroll-form]").forEach((button) => {
@@ -1565,6 +1659,133 @@
           track.hidden = track.id !== trackId;
         });
       });
+    });
+
+    const bye = document.querySelector(".footer__bye");
+    const byeCanvas = bye.querySelector(".footer__bye-canvas");
+    const byeVideo = bye.querySelector(".footer__bye-source");
+    const byeCtx = byeCanvas.getContext("2d");
+    const byePhrase = "ОРГАНИЗАЦИЮ БЕРЁМ НА СЕБЯ";
+    const byeSlow = 0.5;
+    const byeStill = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const byeMask = document.createElement("canvas");
+    const byeMaskCtx = byeMask.getContext("2d");
+    let byeShape = null;
+    let byePlaying = false;
+
+    function byeLines(maxWidth) {
+      const words = byePhrase.split(" ");
+      const lines = [];
+      let current = "";
+      words.forEach((word) => {
+        const next = current ? `${current} ${word}` : word;
+        if (byeCtx.measureText(next).width <= maxWidth || !current) {
+          current = next;
+        } else {
+          lines.push(current);
+          current = word;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function layoutBye() {
+      const width = bye.clientWidth;
+      if (!width) return;
+      byeCtx.setTransform(1, 0, 0, 1, 0, 0);
+      byeCtx.font = "500 100px Unbounded, sans-serif";
+      byeCtx.letterSpacing = "-0.03em";
+      const longest = byePhrase.split(" ").reduce((max, word) => {
+        return Math.max(max, byeCtx.measureText(word).width);
+      }, 1);
+      const fontSize = Math.min(160, (width / longest) * 98);
+      byeCtx.font = `500 ${fontSize}px Unbounded, sans-serif`;
+      const lines = byeLines(width);
+      const sample = byeCtx.measureText(lines[0] || "О");
+      const ascent = sample.actualBoundingBoxAscent || fontSize * 0.8;
+      const descent = sample.actualBoundingBoxDescent || fontSize * 0.2;
+      const lineHeight = Math.max(fontSize * 0.98, ascent + descent);
+      const height = Math.ceil(lines.length * lineHeight + 4);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (
+        byeShape &&
+        byeShape.width === width &&
+        byeShape.height === height &&
+        byeShape.fontSize === fontSize &&
+        byeShape.dpr === dpr
+      ) {
+        return;
+      }
+      byeCanvas.width = Math.round(width * dpr);
+      byeCanvas.height = Math.round(height * dpr);
+      byeCanvas.style.height = `${height}px`;
+      byeShape = { width, height, fontSize, lineHeight, ascent, dpr, lines };
+      byeMask.width = byeCanvas.width;
+      byeMask.height = byeCanvas.height;
+      byeMaskCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      byeMaskCtx.clearRect(0, 0, width, height);
+      byeMaskCtx.font = `500 ${fontSize}px Unbounded, sans-serif`;
+      byeMaskCtx.letterSpacing = "-0.03em";
+      byeMaskCtx.textBaseline = "alphabetic";
+      byeMaskCtx.fillStyle = "#000";
+      lines.forEach((line, index) => {
+        byeMaskCtx.fillText(line, 0, 2 + ascent + index * lineHeight);
+      });
+      paintBye();
+    }
+
+    function paintBye() {
+      if (!byeShape) return;
+      const { width, height, dpr } = byeShape;
+      byeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      byeCtx.globalCompositeOperation = "source-over";
+      byeCtx.clearRect(0, 0, width, height);
+      const ready = byeVideo.readyState >= 2 && byeVideo.videoWidth > 0;
+      if (ready) {
+        const scale = Math.max(width / byeVideo.videoWidth, height / byeVideo.videoHeight);
+        const dw = byeVideo.videoWidth * scale;
+        const dh = byeVideo.videoHeight * scale;
+        byeCtx.drawImage(byeVideo, (width - dw) / 2, (height - dh) / 2, dw, dh);
+        byeCtx.globalCompositeOperation = "destination-in";
+      }
+      byeCtx.setTransform(1, 0, 0, 1, 0, 0);
+      byeCtx.drawImage(byeMask, 0, 0);
+      byeCtx.globalCompositeOperation = "source-over";
+    }
+
+    function tickBye() {
+      paintBye();
+      if (!byeStill.matches && !document.hidden) {
+        byePlaying = true;
+        requestAnimationFrame(tickBye);
+      } else {
+        byePlaying = false;
+      }
+    }
+
+    function playBye() {
+      byeVideo.muted = true;
+      if (byeStill.matches) {
+        byeVideo.pause();
+        paintBye();
+        return;
+      }
+      byeVideo.playbackRate = byeSlow;
+      byeVideo.play().catch(() => {});
+      if (!byePlaying) tickBye();
+    }
+
+    byeVideo.addEventListener("play", () => {
+      if (!byeStill.matches && byeVideo.playbackRate !== byeSlow) {
+        byeVideo.playbackRate = byeSlow;
+      }
+    });
+    byeVideo.addEventListener("loadeddata", playBye);
+    document.fonts.ready.then(layoutBye);
+    new ResizeObserver(layoutBye).observe(bye);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) playBye();
     });
 
     document.querySelectorAll("[data-fill-event]").forEach((button) => {

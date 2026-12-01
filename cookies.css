@@ -1,0 +1,88 @@
+.cookies:not([hidden]) {
+  position: fixed;
+  z-index: 40;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  padding: 16px 18px;
+  background: #fff;
+  color: #2A3031;
+  border: 1px solid #D5D3CC;
+  box-shadow: 0 12px 40px rgba(26, 26, 26, 0.12);
+  font-family: Manrope, sans-serif;
+}
+
+.cookies p {
+  flex: 1 1 220px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.cookies a {
+  color: #E10B32;
+}
+
+.cookies__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.cookies button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 0;
+  font: 600 14px/1 Manrope, sans-serif;
+  cursor: pointer;
+}
+
+.cookies button:focus-visible {
+  outline: 2px solid #E10B32;
+  outline-offset: 3px;
+}
+
+.cookies__accept {
+  background: #E10B32;
+  color: #fff;
+}
+
+.cookies__accept:hover {
+  background: #c40a2b;
+}
+
+.cookies__reject {
+  background: #ECECE6;
+  color: #2A3031;
+}
+
+@media (min-width: 961px) {
+  .cookies:not([hidden]) {
+    left: 24px;
+    right: auto;
+    width: min(440px, 38vw);
+    bottom: 24px;
+  }
+}
+
+body:has(#cookie-notice:not([hidden])) .hero__content {
+  padding-bottom: 200px;
+}
+
+body:has(.policy) .cookies:not([hidden]) {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+body:has(#cookie-notice:not([hidden])) .policy {
+  padding-bottom: 140px;
+}
