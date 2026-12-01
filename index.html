@@ -654,6 +654,502 @@
         height: 340px;
       }
     }
+
+    .timing {
+      background: #ECECE6;
+      color: #2A3031;
+      padding: 0 40px 80px;
+    }
+
+    .timing__inner {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .timing__card {
+      background: #fff;
+      padding: 36px;
+    }
+
+    .timing__title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.2vw, 46px);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #1A1A1A;
+    }
+
+    .timing__lead {
+      max-width: 38em;
+      margin-top: 14px;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .timing__layout {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      margin-top: 28px;
+    }
+
+    .timing__formats {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .timing__format {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      width: 100%;
+      padding: 14px 14px 13px;
+      border: 1px solid #D5D3CC;
+      background: #fff;
+      color: #2A3031;
+      font-family: var(--font-text);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .timing__format b {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .timing__format span {
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: #5C6364;
+    }
+
+    .timing__format[aria-selected="true"] {
+      border-color: #E10B32;
+      background: #E10B32;
+      color: #fff;
+    }
+
+    .timing__format[aria-selected="true"] span {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .timing__format:focus-visible {
+      outline: 2px solid #E10B32;
+      outline-offset: 2px;
+    }
+
+    .timing__track:not([hidden]) {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .timing__photo {
+      height: 112px;
+      background: #D9D7D0;
+    }
+
+    .timing__mark {
+      position: relative;
+      margin-top: 14px;
+      padding-top: 18px;
+    }
+
+    .timing__mark::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 10px;
+      right: -18px;
+      height: 1px;
+      background: #D5D3CC;
+    }
+
+    .timing__step:last-child .timing__mark::before {
+      right: 0;
+    }
+
+    .timing__dot {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #2A3031;
+    }
+
+    .timing__range {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .timing__dur {
+      display: block;
+      margin-top: 3px;
+      color: #E10B32;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .timing__step h3 {
+      margin-top: 12px;
+      color: #1A1A1A;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .timing__step p {
+      margin-top: 4px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .timing__note {
+      margin-top: 22px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #5C6364;
+    }
+
+    @media (max-width: 960px) {
+      .timing {
+        padding: 0 16px 48px;
+      }
+
+      .timing__card {
+        padding: 22px 18px;
+      }
+
+      .timing__layout {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .timing__formats {
+        flex-direction: row;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .timing__formats::-webkit-scrollbar {
+        display: none;
+      }
+
+      .timing__format {
+        flex: none;
+        width: 210px;
+      }
+
+      .timing__track:not([hidden]) {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: 210px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 4px;
+      }
+
+      .timing__track::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    .path {
+      background: #ECECE6;
+      color: #2A3031;
+      padding: 0 40px 80px;
+    }
+
+    .path__inner {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .path__card {
+      background: #fff;
+      padding: 36px;
+    }
+
+    .path__title {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.2vw, 46px);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #1A1A1A;
+    }
+
+    .path__list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px 28px;
+      margin: 32px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .path__step {
+      padding-left: 16px;
+      border-left: 1px solid rgba(225, 11, 50, 0.35);
+    }
+
+    .path__num {
+      display: block;
+      color: #E10B32;
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .path__step h3 {
+      margin-top: 14px;
+      color: #1A1A1A;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .path__step p {
+      margin-top: 8px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .path__cta {
+      margin-top: 36px;
+    }
+
+    .invite {
+      background: #E10B32;
+      color: #fff;
+      padding: 72px 40px 28px;
+    }
+
+    .invite__panel {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 440px);
+      gap: 48px;
+      align-items: center;
+    }
+
+    .invite__label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .invite__title {
+      margin-top: 12px;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 3.2vw, 48px);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .invite__lead {
+      max-width: 28em;
+      margin-top: 16px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .invite__form {
+      background: #fff;
+      color: #2A3031;
+      padding: 28px 24px 24px;
+    }
+
+    .invite__brand {
+      color: #E10B32;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .invite__line {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 18px;
+      border-bottom: 1px solid #2A3031;
+    }
+
+    .invite__line label {
+      flex: none;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .invite__line input {
+      flex: 1;
+      min-width: 0;
+      height: 42px;
+      border: 0;
+      background: transparent;
+      color: #2A3031;
+      font: 16px/1.2 var(--font-text);
+    }
+
+    .invite__line input:focus {
+      outline: none;
+    }
+
+    .invite__line:focus-within {
+      border-bottom-color: #E10B32;
+    }
+
+    .invite__consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 18px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .invite__consent input {
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      accent-color: #E10B32;
+    }
+
+    .invite__submit {
+      width: 100%;
+      margin-top: 18px;
+    }
+
+    .invite__success {
+      padding: 28px 0 12px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .footer {
+      background: #ECECE6;
+      color: #1A1A1A;
+      padding: 56px 40px 48px;
+    }
+
+    .footer__inner {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .footer__bye {
+      padding-bottom: 28px;
+      border-bottom: 1px solid #D5D3CC;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: #1A1A1A;
+    }
+
+    .footer__row {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+      margin-top: 28px;
+    }
+
+    .footer__logo {
+      display: inline-flex;
+      line-height: 0;
+    }
+
+    .footer__logo img {
+      height: 72px;
+      width: auto;
+    }
+
+    .footer__label {
+      color: #5C6364;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .footer__row a:not(.footer__logo) {
+      display: block;
+      margin-top: 8px;
+      color: #2A3031;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer__row a:not(.footer__logo):hover {
+      color: #E10B32;
+    }
+
+    .footer a:focus-visible {
+      outline: 2px solid #E10B32;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 960px) {
+      .path {
+        padding: 0 16px 48px;
+      }
+
+      .path__card {
+        padding: 22px 18px;
+      }
+
+      .path__list {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin-top: 24px;
+      }
+
+      .invite {
+        padding: 40px 16px 28px;
+      }
+
+      .invite__panel {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .footer {
+        padding: 40px 16px 36px;
+      }
+
+      .footer__row {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -873,19 +1369,172 @@
       </div>
     </div>
   </section>
+  <section class="timing" id="timing" aria-label="Как проходит мероприятие">
+    <div class="timing__inner">
+      <div class="timing__card">
+        <h2 class="timing__title">Как проходит мероприятие</h2>
+        <p class="timing__lead">У каждого формата свой ход дня. Выберите тип и посмотрите, из каких частей он собирается.</p>
+        <div class="timing__layout">
+          <div class="timing__formats" role="tablist" aria-label="Формат тайминга">
+            <button class="timing__format" type="button" role="tab" id="time-business" aria-controls="track-business" aria-selected="true"><b>Деловые</b><span>выставки, форумы, конференции</span></button>
+            <button class="timing__format" type="button" role="tab" id="time-corp" aria-controls="track-corp" aria-selected="false"><b>Корпоративные</b><span>юбилей, корпоратив, награждение</span></button>
+            <button class="timing__format" type="button" role="tab" id="time-private" aria-controls="track-private" aria-selected="false"><b>Частные</b><span>день рождения, ужин, встреча</span></button>
+            <button class="timing__format" type="button" role="tab" id="time-fest" aria-controls="track-fest" aria-selected="false"><b>Фестивали</b><span>городская площадка на весь день</span></button>
+            <button class="timing__format" type="button" role="tab" id="time-wed" aria-controls="track-wed" aria-selected="false"><b>Свадьбы</b><span>церемония, банкет, вечер</span></button>
+            <button class="timing__format" type="button" role="tab" id="time-own" aria-controls="track-own" aria-selected="false"><b>Свой формат</b><span>ход собираем под задачу</span></button>
+          </div>
+          <div>
+            <ol class="timing__track" id="track-business" role="tabpanel" aria-labelledby="time-business">
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">09:00–10:00</b><span class="timing__dur">1 час</span></div><h3>Регистрация</h3><p>Бейджи, гардероб и welcome-зона</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">10:00–13:00</b><span class="timing__dur">3 часа</span></div><h3>Деловая программа</h3><p>Сессии, стенды и выступления на сцене</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">13:00–14:30</b><span class="timing__dur">1,5 часа</span></div><h3>Пауза</h3><p>Обед и короткие встречи между блоками</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">14:30–18:00</b><span class="timing__dur">3,5 часа</span></div><h3>Закрытие дня</h3><p>Переговоры, финальная сессия и сбор площадки</p></li>
+            </ol>
+            <ol class="timing__track" id="track-corp" role="tabpanel" aria-labelledby="time-corp" hidden>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">16:00–16:40</b><span class="timing__dur">40 мин</span></div><h3>Сбор</h3><p>Встреча гостей и рассадка по регламенту</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">16:40–18:00</b><span class="timing__dur">1 ч 20 мин</span></div><h3>Официальная часть</h3><p>Приветствие, юбилей или награждение</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">18:00–19:30</b><span class="timing__dur">1,5 часа</span></div><h3>Ужин</h3><p>Подача идёт по собранному ходу</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">19:30–22:00</b><span class="timing__dur">2,5 часа</span></div><h3>Команда вместе</h3><p>Общение после официальной части</p></li>
+            </ol>
+            <ol class="timing__track" id="track-private" role="tabpanel" aria-labelledby="time-private" hidden>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">18:00–18:40</b><span class="timing__dur">40 мин</span></div><h3>Встреча</h3><p>Гости заходят, свет и музыка уже собраны</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">18:40–20:30</b><span class="timing__dur">1 ч 50 мин</span></div><h3>Ужин</h3><p>Посадка и подача идут по заранее собранному ходу</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">20:30–22:00</b><span class="timing__dur">1,5 часа</span></div><h3>Программа</h3><p>Музыка и паузы, вечер идёт своим ритмом</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">22:00–23:00</b><span class="timing__dur">1 час</span></div><h3>Финал</h3><p>Спокойное завершение, организацию держим мы</p></li>
+            </ol>
+            <ol class="timing__track" id="track-fest" role="tabpanel" aria-labelledby="time-fest" hidden>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">11:00–12:00</b><span class="timing__dur">1 час</span></div><h3>Открытие</h3><p>Вход, навигация по зонам и старт площадки</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">12:00–16:00</b><span class="timing__dur">4 часа</span></div><h3>Дневная программа</h3><p>Сцены и точки идут параллельно</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">16:00–19:00</b><span class="timing__dur">3 часа</span></div><h3>Главный блок</h3><p>Ключевые выходы и пик площадки</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">19:00–21:00</b><span class="timing__dur">2 часа</span></div><h3>Закрытие</h3><p>Финал программы и сбор гостей</p></li>
+            </ol>
+            <ol class="timing__track" id="track-wed" role="tabpanel" aria-labelledby="time-wed" hidden>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">14:00–15:30</b><span class="timing__dur">1,5 часа</span></div><h3>Церемония</h3><p>Выход, пауза и переход к празднику</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">15:30–18:30</b><span class="timing__dur">3 часа</span></div><h3>Банкет</h3><p>Посадка и подача идут своим ритмом</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">18:30–22:00</b><span class="timing__dur">3,5 часа</span></div><h3>Вечер</h3><p>Танцы и паузы между ними</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">22:00–23:30</b><span class="timing__dur">1,5 часа</span></div><h3>Финал</h3><p>Завершение дня, сборы берём на себя</p></li>
+            </ol>
+            <ol class="timing__track" id="track-own" role="tabpanel" aria-labelledby="time-own" hidden>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">Старт</b><span class="timing__dur">по задаче</span></div><h3>Встреча</h3><p>Вход собираем под этот день</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">Основная часть</b><span class="timing__dur">по задаче</span></div><h3>Программа</h3><p>Сцена, посадка или зоны — как решите вы</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">Пауза</b><span class="timing__dur">по задаче</span></div><h3>Передышка</h3><p>Место, где день выдыхает</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">Финал</b><span class="timing__dur">по задаче</span></div><h3>Завершение</h3><p>Чем день заканчивается, фиксируем заранее</p></li>
+            </ol>
+            <p class="timing__note">Длительность и паузы сдвигаем под задачу.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="path" id="path" aria-label="Как всё происходит">
+    <div class="path__inner">
+      <div class="path__card">
+        <h2 class="path__title">Как всё происходит</h2>
+        <ol class="path__list">
+          <li class="path__step">
+            <span class="path__num">01</span>
+            <h3>Заявка</h3>
+            <p>Оставляете имя, телефон и какое мероприятие нужно. Ник в мессенджере тоже пригодится.</p>
+          </li>
+          <li class="path__step">
+            <span class="path__num">02</span>
+            <h3>Звонок и детали</h3>
+            <p>Перезваниваем и уточняем повод, дату, число гостей и пожелания.</p>
+          </li>
+          <li class="path__step">
+            <span class="path__num">03</span>
+            <h3>Придумываем вместе</h3>
+            <p>Собираем формат, площадку и ход дня под вашу задачу.</p>
+          </li>
+          <li class="path__step">
+            <span class="path__num">04</span>
+            <h3>Бронирование</h3>
+            <p>Фиксируем дату и условия. После подтверждения день остаётся за вами.</p>
+          </li>
+          <li class="path__step">
+            <span class="path__num">05</span>
+            <h3>Готовимся</h3>
+            <p>Площадка, техника, программа и детали. Всё сверяем до старта.</p>
+          </li>
+          <li class="path__step">
+            <span class="path__num">06</span>
+            <h3>Ваш день</h3>
+            <p>Встречаем гостей и проводим мероприятие. Организация остаётся на нас.</p>
+          </li>
+        </ol>
+        <a class="btn btn--primary path__cta" href="#lead">Оставить заявку</a>
+      </div>
+    </div>
+  </section>
+  <section class="invite" id="lead" aria-label="Заявка">
+    <div class="invite__panel">
+      <div class="invite__copy">
+        <p class="invite__label">Заявка</p>
+        <h2 class="invite__title">Соберём мероприятие под вашу задачу</h2>
+        <p class="invite__lead">Имени и телефона достаточно. Созвонимся, уточним дату и гостей и предложим, как пройдёт день.</p>
+      </div>
+      <form class="invite__form" id="bottom-request">
+        <div class="invite__body">
+          <p class="invite__brand">Событие приглашает</p>
+          <div class="invite__line">
+            <label for="lead-name">Меня зовут</label>
+            <input id="lead-name" name="name" autocomplete="name" required placeholder="Имя">
+          </div>
+          <div class="invite__line">
+            <label for="lead-phone">Мой телефон</label>
+            <input id="lead-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+7">
+          </div>
+          <label class="invite__consent">
+            <input type="checkbox" name="consent" required>
+            <span>Я согласен на обработку данных, чтобы со мной связались</span>
+          </label>
+          <button type="submit" class="btn btn--primary invite__submit">Отправить заявку</button>
+        </div>
+        <p class="invite__success" hidden>Спасибо. Мы свяжемся с вами.</p>
+      </form>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__bye">Организацию берём на себя</p>
+      <div class="footer__row">
+        <a class="footer__logo" href="/" aria-label="Событие — на главную">
+          <img src="images/logo-footer.png" alt="Событие, event-агентство">
+        </a>
+        <div>
+          <p class="footer__label">Разделы</p>
+          <a href="#how">Как проходят</a>
+          <a href="#timing">Как проходит день</a>
+          <a href="#path">Как всё происходит</a>
+        </div>
+        <div>
+          <p class="footer__label">Заявка</p>
+          <a href="#lead">Оставить заявку</a>
+        </div>
+      </div>
+    </div>
+  </footer>
   <script>
     const requestForm = document.querySelector("#request");
-    const contactButton = document.querySelector("[data-scroll-form]");
-
-    contactButton.addEventListener("click", () => {
-      requestForm.scrollIntoView({ behavior: "smooth", block: "center" });
-      requestForm.querySelector("input").focus({ preventScroll: true });
+    document.querySelectorAll("[data-scroll-form]").forEach((button) => {
+      button.addEventListener("click", () => {
+        requestForm.scrollIntoView({ behavior: "smooth", block: "center" });
+        requestForm.querySelector("input").focus({ preventScroll: true });
+      });
     });
 
     requestForm.addEventListener("submit", (event) => {
       event.preventDefault();
       requestForm.querySelector(".hero__form-fields").hidden = true;
       requestForm.querySelector(".hero__form-success").hidden = false;
+    });
+
+    const bottomForm = document.querySelector("#bottom-request");
+
+    bottomForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      bottomForm.querySelector(".invite__body").hidden = true;
+      bottomForm.querySelector(".invite__success").hidden = false;
     });
 
     const formatTabs = document.querySelectorAll(".flow__tab");
@@ -899,6 +1548,21 @@
         });
         formatPanels.forEach((panel) => {
           panel.hidden = panel.id !== panelId;
+        });
+      });
+    });
+
+    const timingTabs = document.querySelectorAll(".timing__format");
+    const timingTracks = document.querySelectorAll(".timing__track");
+
+    timingTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const trackId = tab.getAttribute("aria-controls");
+        timingTabs.forEach((item) => {
+          item.setAttribute("aria-selected", item === tab ? "true" : "false");
+        });
+        timingTracks.forEach((track) => {
+          track.hidden = track.id !== trackId;
         });
       });
     });
