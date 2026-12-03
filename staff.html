@@ -106,6 +106,10 @@
       list-style: none;
     }
 
+    .staff__list + .staff__label {
+      margin-top: 48px;
+    }
+
     .staff__item {
       padding-left: 16px;
       border-left: 1px solid rgba(225, 11, 50, 0.35);
@@ -121,7 +125,7 @@
       letter-spacing: -0.04em;
     }
 
-    h2 {
+    .staff__item h3 {
       margin: 14px 0 0;
       color: #1A1A1A;
       font-size: 18px;
@@ -133,6 +137,23 @@
       margin: 8px 0 0;
       font-size: 15px;
       line-height: 1.5;
+    }
+
+    .staff__note {
+      max-width: 36em;
+      margin: 44px 0 0;
+      padding-top: 28px;
+      border-top: 1px solid #D5D3CC;
+      color: #1A1A1A;
+      font-family: Unbounded, sans-serif;
+      font-size: clamp(22px, 2.6vw, 30px);
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+    }
+
+    .staff__note span {
+      color: #E10B32;
     }
 
     .btn {
@@ -158,7 +179,9 @@
       outline-offset: 3px;
     }
 
-    #hostess {
+    #hostess,
+    #helpers,
+    #cleaners {
       scroll-margin-top: 24px;
     }
 
@@ -184,31 +207,78 @@
     <a class="staff__back" href="index.html">На главную</a>
     <div class="staff__card">
       <h1>Временный персонал</h1>
-      <p class="staff__lead">Сейчас на площадку выводим хостес. Число и задачи собираем под формат: от встречи у входа до стойки на площадке.</p>
-      <p class="staff__label" id="hostess">Хостес</p>
+      <p class="staff__lead">Выводим людей на день мероприятия. Число и задачи собираем под формат.</p>
+      <h2 class="staff__label" id="hostess">Хостес</h2>
       <ol class="staff__list">
         <li class="staff__item">
           <span class="staff__num">01</span>
-          <h2>Встреча</h2>
+          <h3>Встреча</h3>
           <p>Встречают гостей у входа, держат гардероб и welcome-зону.</p>
         </li>
         <li class="staff__item">
           <span class="staff__num">02</span>
-          <h2>Регистрация</h2>
+          <h3>Регистрация</h3>
           <p>Списки, бейджи и стойка на выставке, форуме и конференции.</p>
         </li>
         <li class="staff__item">
           <span class="staff__num">03</span>
-          <h2>Рассадка</h2>
+          <h3>Рассадка</h3>
           <p>Провожают к месту на корпоративе, ужине и свадьбе.</p>
         </li>
         <li class="staff__item">
           <span class="staff__num">04</span>
-          <h2>Площадка</h2>
+          <h3>Площадка</h3>
           <p>Подсказывают зоны, когда день идёт не одним залом.</p>
         </li>
       </ol>
-      <a class="btn" href="index.html?event=Хостес#request">Обсудить хостес</a>
+      <h2 class="staff__label" id="helpers">Хелперы</h2>
+      <ol class="staff__list">
+        <li class="staff__item">
+          <span class="staff__num">01</span>
+          <h3>Монтаж</h3>
+          <p>До гостей ставят мебель, декор и навигацию.</p>
+        </li>
+        <li class="staff__item">
+          <span class="staff__num">02</span>
+          <h3>На дне</h3>
+          <p>Раздают материалы, носят реквизит и закрывают просьбы команды.</p>
+        </li>
+        <li class="staff__item">
+          <span class="staff__num">03</span>
+          <h3>Зоны</h3>
+          <p>Держат точки, когда программа идёт не одним залом.</p>
+        </li>
+        <li class="staff__item">
+          <span class="staff__num">04</span>
+          <h3>Сбор</h3>
+          <p>После финала разбирают площадку и выносят то, что ставили.</p>
+        </li>
+      </ol>
+      <h2 class="staff__label" id="cleaners">Клинеры</h2>
+      <ol class="staff__list">
+        <li class="staff__item">
+          <span class="staff__num">01</span>
+          <h3>До старта</h3>
+          <p>К открытию чистые зал, вход и санузлы.</p>
+        </li>
+        <li class="staff__item">
+          <span class="staff__num">02</span>
+          <h3>Во время</h3>
+          <p>Поддерживают чистоту, пока гости на площадке.</p>
+        </li>
+        <li class="staff__item">
+          <span class="staff__num">03</span>
+          <h3>Между частями</h3>
+          <p>Убирают после паузы или банкета, до следующего блока.</p>
+        </li>
+        <li class="staff__item">
+          <span class="staff__num">04</span>
+          <h3>После финала</h3>
+          <p>Собирают зал и выносят мусор, когда день закончился.</p>
+        </li>
+      </ol>
+      <p class="staff__note">Также рассмотрим запрос на <span>нестандартные работы</span>.<br>Как <span>разовые</span>, так и <span>долгосрочные</span>.</p>
+      <a class="btn" href="index.html?event=Временный%20персонал#request">Обсудить персонал</a>
     </div>
   </main>
   <div class="cookies" id="cookie-notice" hidden>
