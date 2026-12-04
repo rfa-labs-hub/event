@@ -1,6 +1,6 @@
 (function () {
   // Номер счётчика из кабинета Яндекс Метрики. Пока он пустой, скрипт не загружается.
-  var METRIKA_ID = "";
+  var METRIKA_ID = String(window.__EVENT_METRIKA_ID || "").replace(/\D/g, "");
   var KEY = "event-cookie-choice";
   var bar = document.getElementById("cookie-notice");
   if (!bar) return;

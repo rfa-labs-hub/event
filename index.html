@@ -478,7 +478,7 @@
     }
 
     .nav__logo {
-      height: 72px;
+      height: 92px;
       width: auto;
       display: block;
     }
@@ -605,6 +605,13 @@
       min-height: 0;
       height: 100%;
       overflow: hidden;
+    }
+
+    .flow__cell.has-photo,
+    .timing__photo.has-photo {
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
     }
 
     .flow__gallery--business {
@@ -1332,12 +1339,15 @@
       </a>
     </header>
     <div class="hero__content">
+      <!--cms:hero-title-->
       <h1 class="hero__title">
         <span class="hero__line"><span>Создаём</span></span>
         <span class="hero__line"><span>мероприятия,</span></span>
         <span class="hero__line"><span>которые</span></span>
         <span class="hero__line"><span>запоминаются</span></span>
       </h1>
+<!--/cms:hero-title-->
+      <!--cms:hero-text-->
       <p class="hero__text">
         <span class="hero__word">Собираем</span>
         <span class="hero__word">идею,</span>
@@ -1352,12 +1362,16 @@
         <span class="hero__word">гостями</span>
         <span class="hero__word">надолго.</span>
       </p>
+<!--/cms:hero-text-->
+      <!--cms:hero-actions-->
       <div class="hero__actions">
         <button type="button" class="btn btn--primary" data-scroll-form>Связаться</button>
         <a class="btn btn--ghost" href="#how">Подробнее</a>
       </div>
+<!--/cms:hero-actions-->
     </div>
     <div class="hero__form-wrap">
+      <!--cms:hero-form-->
       <form class="hero__form" id="request">
         <h2 class="hero__form-title">Оставить заявку</h2>
         <div class="hero__form-fields">
@@ -1385,10 +1399,12 @@
         </div>
         <p class="hero__form-success" hidden>Спасибо. Мы свяжемся с вами.</p>
       </form>
+<!--/cms:hero-form-->
     </div>
   </section>
   <section class="flow" id="how" aria-label="Как проходят мероприятия">
     <div class="flow__inner">
+      <!--cms:flow-->
       <div class="flow__tabs" role="tablist" aria-label="Формат мероприятия">
         <button class="flow__tab" type="button" role="tab" id="tab-business" aria-controls="panel-business" aria-selected="true">Деловые</button>
         <button class="flow__tab" type="button" role="tab" id="tab-corp" aria-controls="panel-corp" aria-selected="false">Корпоративные</button>
@@ -1407,17 +1423,9 @@
             </div>
             <div class="flow__media">
               <div class="flow__gallery flow__gallery--business" role="img" aria-label="Место для фотографий">
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
+                <div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div>
               </div>
-              <div class="flow__tags">
-                <span class="flow__tag">Выставка</span>
-                <span class="flow__tag">Форум</span>
-                <span class="flow__tag">Конференция</span>
-                <span class="flow__tag">Деловая сессия</span>
-              </div>
+              <div class="flow__tags"><span class="flow__tag">Выставка</span><span class="flow__tag">Форум</span><span class="flow__tag">Конференция</span><span class="flow__tag">Деловая сессия</span></div>
             </div>
           </div>
           <div class="flow__panel" id="panel-corp" role="tabpanel" aria-labelledby="tab-corp" hidden>
@@ -1429,17 +1437,9 @@
             </div>
             <div class="flow__media">
               <div class="flow__gallery flow__gallery--corp" role="img" aria-label="Место для фотографий">
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
+                <div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div>
               </div>
-              <div class="flow__tags">
-                <span class="flow__tag">Корпоратив</span>
-                <span class="flow__tag">Юбилей</span>
-                <span class="flow__tag">Клининг</span>
-                <span class="flow__tag">Награждение</span>
-              </div>
+              <div class="flow__tags"><span class="flow__tag">Корпоратив</span><span class="flow__tag">Юбилей</span><span class="flow__tag">Клининг</span><span class="flow__tag">Награждение</span></div>
             </div>
           </div>
           <div class="flow__panel" id="panel-private" role="tabpanel" aria-labelledby="tab-private" hidden>
@@ -1451,18 +1451,9 @@
             </div>
             <div class="flow__media">
               <div class="flow__gallery flow__gallery--private" role="img" aria-label="Место для фотографий">
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
+                <div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div>
               </div>
-              <div class="flow__tags">
-                <span class="flow__tag">День рождения</span>
-                <span class="flow__tag">Годовщина</span>
-                <span class="flow__tag">Ужин</span>
-                <span class="flow__tag">Встреча</span>
-              </div>
+              <div class="flow__tags"><span class="flow__tag">День рождения</span><span class="flow__tag">Годовщина</span><span class="flow__tag">Ужин</span><span class="flow__tag">Встреча</span></div>
             </div>
           </div>
           <div class="flow__panel" id="panel-fest" role="tabpanel" aria-labelledby="tab-fest" hidden>
@@ -1474,17 +1465,9 @@
             </div>
             <div class="flow__media">
               <div class="flow__gallery flow__gallery--fest" role="img" aria-label="Место для фотографий">
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
+                <div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div>
               </div>
-              <div class="flow__tags">
-                <span class="flow__tag">Фестиваль</span>
-                <span class="flow__tag">Городская площадка</span>
-                <span class="flow__tag">Несколько зон</span>
-                <span class="flow__tag">Открытый формат</span>
-              </div>
+              <div class="flow__tags"><span class="flow__tag">Фестиваль</span><span class="flow__tag">Городская площадка</span><span class="flow__tag">Несколько зон</span><span class="flow__tag">Открытый формат</span></div>
             </div>
           </div>
           <div class="flow__panel" id="panel-wed" role="tabpanel" aria-labelledby="tab-wed" hidden>
@@ -1496,17 +1479,9 @@
             </div>
             <div class="flow__media">
               <div class="flow__gallery flow__gallery--wed" role="img" aria-label="Место для фотографий">
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
+                <div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div>
               </div>
-              <div class="flow__tags">
-                <span class="flow__tag">Церемония</span>
-                <span class="flow__tag">Банкет</span>
-                <span class="flow__tag">Камерная свадьба</span>
-                <span class="flow__tag">Вторые сутки</span>
-              </div>
+              <div class="flow__tags"><span class="flow__tag">Церемония</span><span class="flow__tag">Банкет</span><span class="flow__tag">Камерная свадьба</span><span class="flow__tag">Вторые сутки</span></div>
             </div>
           </div>
           <div class="flow__panel" id="panel-own" role="tabpanel" aria-labelledby="tab-own" hidden>
@@ -1518,25 +1493,19 @@
             </div>
             <div class="flow__media">
               <div class="flow__gallery flow__gallery--own" role="img" aria-label="Место для фотографий">
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
-                <div class="flow__cell"></div>
+                <div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div>
               </div>
-              <div class="flow__tags">
-                <span class="flow__tag">Идея с нуля</span>
-                <span class="flow__tag">Несколько дней</span>
-                <span class="flow__tag">Закрытый формат</span>
-                <span class="flow__tag">Смешанная программа</span>
-              </div>
+              <div class="flow__tags"><span class="flow__tag">Идея с нуля</span><span class="flow__tag">Несколько дней</span><span class="flow__tag">Закрытый формат</span><span class="flow__tag">Смешанная программа</span></div>
             </div>
           </div>
       </div>
+<!--/cms:flow-->
     </div>
   </section>
   <section class="timing" id="timing" aria-label="Как проходит мероприятие">
     <div class="timing__inner">
       <div class="timing__card">
+        <!--cms:timing-->
         <h2 class="timing__title">Как проходит мероприятие</h2>
         <p class="timing__lead">У каждого формата свой ход дня. Выберите тип и посмотрите, из каких частей он собирается.</p>
         <div class="timing__layout">
@@ -1588,62 +1557,68 @@
             <p class="timing__note">Длительность и паузы сдвигаем под задачу.</p>
           </div>
         </div>
+<!--/cms:timing-->
       </div>
     </div>
   </section>
   <section class="staff-teaser" id="staff" aria-label="Временный персонал">
     <div class="staff-teaser__inner">
       <div class="staff-teaser__card">
+        <!--cms:staff-teaser-->
         <div>
           <h2 class="staff-teaser__title">Временный персонал</h2>
-          <p class="staff-teaser__lead">Выводим людей на день мероприятия: хостес, хелперы и клинеры. Также рассмотрим запрос на нестандартные работы. Как разовые, так и долгосрочные.</p>
+          <p class="staff-teaser__lead">Выводим людей на день мероприятия: хостес, хелперы, клинеры, промоперсонал и модели. Можем привлечь визажистов, гримёров и других специалистов. Также рассмотрим запрос на нестандартные работы. Как разовые, так и долгосрочные.</p>
         </div>
         <a class="btn btn--primary staff-teaser__cta" href="staff.html">Подробнее</a>
+<!--/cms:staff-teaser-->
       </div>
     </div>
   </section>
   <section class="path" id="path" aria-label="Как всё происходит">
     <div class="path__inner">
       <div class="path__card">
+        <!--cms:path-->
         <h2 class="path__title">Как всё происходит</h2>
         <ol class="path__list">
           <li class="path__step">
             <span class="path__num">01</span>
             <h3>Заявка</h3>
-            <p>Оставляете имя, телефон и какое мероприятие нужно. Ник в мессенджере тоже пригодится.</p>
+            <p>Оставляете имя, телефон и какой формат вам необходим.</p>
           </li>
           <li class="path__step">
             <span class="path__num">02</span>
             <h3>Звонок и детали</h3>
-            <p>Перезваниваем и уточняем повод, дату, число гостей и пожелания.</p>
+            <p>Звонок или переписка для обсуждения деталей.</p>
           </li>
           <li class="path__step">
             <span class="path__num">03</span>
             <h3>Придумываем вместе</h3>
-            <p>Собираем формат, площадку и ход дня под вашу задачу.</p>
+            <p>Выбираем формат, место и последовательность дня, подходящие под вашу задачу.</p>
           </li>
           <li class="path__step">
             <span class="path__num">04</span>
-            <h3>Бронирование</h3>
-            <p>Фиксируем дату и условия. После подтверждения день остаётся за вами.</p>
+            <h3>Бронирование и предоплата</h3>
+            <p>Фиксируем дату и условия. После чего бронируем за вами день и персонал.</p>
           </li>
           <li class="path__step">
             <span class="path__num">05</span>
-            <h3>Готовимся</h3>
-            <p>Площадка, техника, программа и детали. Всё сверяем до старта.</p>
+            <h3>Подготовка</h3>
+            <p>Сверяем все нюансы (место, оборудование и тд.).</p>
           </li>
           <li class="path__step">
             <span class="path__num">06</span>
-            <h3>Ваш день</h3>
-            <p>Встречаем гостей и проводим мероприятие. Организация остаётся на нас.</p>
+            <h3>День мероприятия</h3>
+            <p>Встречаем гостей и проводим мероприятие.</p>
           </li>
         </ol>
         <a class="btn btn--primary path__cta" href="#lead">Оставить заявку</a>
+<!--/cms:path-->
       </div>
     </div>
   </section>
   <section class="invite" id="lead" aria-label="Заявка">
     <div class="invite__panel">
+      <!--cms:invite-->
       <div class="invite__copy">
         <p class="invite__label">Заявка</p>
         <h2 class="invite__title">Соберём мероприятие под вашу задачу</h2>
@@ -1668,13 +1643,16 @@
         </div>
         <p class="invite__success" hidden>Спасибо. Мы свяжемся с вами.</p>
       </form>
+<!--/cms:invite-->
     </div>
   </section>
   <footer class="footer">
     <div class="footer__inner">
       <div class="footer__bye">
         <canvas class="footer__bye-canvas" width="1120" height="64" aria-hidden="true"></canvas>
-        <p class="footer__bye-text">Организацию берём на себя</p>
+        <p class="footer__bye-text"><!--cms:bye-text-->
+ОРГАНИЗАЦИЮ БЕРЁМ НА СЕБЯ
+<!--/cms:bye-text--></p>
         <video
           class="footer__bye-source"
           src="videos/org.mp4"
@@ -1689,6 +1667,7 @@
         <a class="footer__logo" href="#top" aria-label="Событие — на главную">
           <img src="images/logo-footer.png" alt="Событие, event-агентство">
         </a>
+        <!--cms:footer-->
         <div>
           <p class="footer__label">Связаться</p>
           <a href="tel:+79158867835">+7 (915) 886-78-35</a>
@@ -1696,7 +1675,7 @@
         </div>
         <div>
           <p class="footer__label">Адрес</p>
-          <p class="footer__text">г. Тамбов, ул. Ново-Стремянная, д.&nbsp;3А</p>
+          <p class="footer__text">г. Тамбов, ул. Ново-Стремянная, д. 3А</p>
         </div>
         <div>
           <p class="footer__label">Реквизиты</p>
@@ -1705,15 +1684,18 @@
           <p class="footer__text">ОГРНИП 326680000008343</p>
           <a href="policy.html">Политика обработки данных</a>
         </div>
+<!--/cms:footer-->
       </div>
     </div>
   </footer>
   <div class="cookies" id="cookie-notice" hidden>
+    <!--cms:cookie-->
     <p>Сайт использует cookie Яндекс Метрики, чтобы видеть визиты и открытые разделы. Без согласия счётчик не включается. <a href="policy.html#cookies">Подробнее</a></p>
     <div class="cookies__actions">
       <button class="cookies__reject" type="button" id="cookies-reject">Отказаться</button>
       <button class="cookies__accept" type="button" id="cookies-accept">Принять</button>
     </div>
+<!--/cms:cookie-->
   </div>
   <script src="cookies.js"></script>
   <script src="scroll.js"></script>
