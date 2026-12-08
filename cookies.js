@@ -5,7 +5,21 @@
   var bar = document.getElementById("cookie-notice");
   if (!bar) return;
 
-  var choice = localStorage.getItem(KEY);
+  function read() {
+    try {
+      return localStorage.getItem(KEY);
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function save(value) {
+    try {
+      localStorage.setItem(KEY, value);
+    } catch (error) {}
+  }
+
+  var choice = read();
   if (choice === "accepted") {
     loadMetrika();
     return;
@@ -15,13 +29,13 @@
   bar.hidden = false;
 
   document.getElementById("cookies-accept").addEventListener("click", function () {
-    localStorage.setItem(KEY, "accepted");
+    save("accepted");
     bar.hidden = true;
     loadMetrika();
   });
 
   document.getElementById("cookies-reject").addEventListener("click", function () {
-    localStorage.setItem(KEY, "declined");
+    save("declined");
     bar.hidden = true;
   });
 

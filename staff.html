@@ -128,10 +128,11 @@
       overflow: hidden;
     }
 
-    .staff__photo.has-photo {
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: cover;
+    .staff__photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .staff__list {
@@ -285,7 +286,7 @@
       <section class="staff__role" aria-labelledby="hostess">
         <div class="staff__role-media">
           <h2 class="staff__label" id="hostess">Хостес</h2>
-          <div class="staff__photo" role="img" aria-label="Место для фотографии хостес"></div>
+          <div class="staff__photo"><img src="images/photos/staff-hostess.jpg" alt="Хостес встречает гостей у входа в зал"></div>
         </div>
         <ol class="staff__list">
           <li class="staff__item">
@@ -314,7 +315,7 @@
       <section class="staff__role" aria-labelledby="helpers">
         <div class="staff__role-media">
           <h2 class="staff__label" id="helpers">Хелперы</h2>
-          <div class="staff__photo" role="img" aria-label="Место для фотографии хелперов"></div>
+          <div class="staff__photo"><img src="images/photos/staff-helpers.jpg" alt="Хелперы переносят декор и расставляют стулья" loading="lazy"></div>
         </div>
         <ol class="staff__list">
           <li class="staff__item">
@@ -343,7 +344,7 @@
       <section class="staff__role" aria-labelledby="cleaners">
         <div class="staff__role-media">
           <h2 class="staff__label" id="cleaners">Клинеры</h2>
-          <div class="staff__photo" role="img" aria-label="Место для фотографии клинеров"></div>
+          <div class="staff__photo"><img src="images/photos/staff-cleaners.jpg" alt="Клинер моет пол в банкетном зале" loading="lazy"></div>
         </div>
         <ol class="staff__list">
           <li class="staff__item">
@@ -372,7 +373,7 @@
       <section class="staff__role" aria-labelledby="promo">
         <div class="staff__role-media">
           <h2 class="staff__label" id="promo">Промоперсонал</h2>
-          <div class="staff__photo" role="img" aria-label="Место для фотографии промоперсонала"></div>
+          <div class="staff__photo"><img src="images/photos/staff-promo.jpg" alt="Промоутер передаёт листовку посетителю выставки" loading="lazy"></div>
         </div>
         <ol class="staff__list">
           <li class="staff__item">
@@ -401,7 +402,7 @@
       <section class="staff__role" aria-labelledby="models">
         <div class="staff__role-media">
           <h2 class="staff__label" id="models">Модели</h2>
-          <div class="staff__photo" role="img" aria-label="Место для фотографии моделей"></div>
+          <div class="staff__photo"><img src="images/photos/staff-models.jpg" alt="Модели в фотозоне на презентации бренда" loading="lazy"></div>
         </div>
         <ol class="staff__list">
           <li class="staff__item">
@@ -429,7 +430,7 @@
 
       <p class="staff__extra">Можем привлечь и других специалистов: визажистов, гримёров и остальных под задачу мероприятия.</p>
       <p class="staff__note">Также рассмотрим запрос на <span>нестандартные работы</span>.<br>Как <span>разовые</span>, так и <span>долгосрочные</span>.</p>
-      <a class="btn" href="index.html?event=%D0%92%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB#request">Обсудить персонал</a>
+      <a class="btn" href="index.html#request">Обсудить персонал</a>
     </div>
 <!--/cms:staff-->
   </main>

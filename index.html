@@ -607,11 +607,12 @@
       overflow: hidden;
     }
 
-    .flow__cell.has-photo,
-    .timing__photo.has-photo {
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: cover;
+    .flow__cell img,
+    .timing__photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .flow__gallery--business {
@@ -819,6 +820,7 @@
     .timing__photo {
       height: 112px;
       background: #D9D7D0;
+      overflow: hidden;
     }
 
     .timing__mark {
@@ -1381,7 +1383,7 @@
           </label>
           <label class="hero__field">
             Какое мероприятие нужно организовать
-            <input type="text" name="event" required>
+            <input type="text" name="event" autocomplete="off" required>
           </label>
           <label class="hero__field">
             Номер телефона
@@ -1419,11 +1421,11 @@
               <h2 class="flow__title">День, на котором вас видно</h2>
               <p class="flow__accent">выставки, форумы и конференции</p>
               <p class="flow__lead">Собираем деловую программу: регистрацию, стенды, сцену и переходы между блоками. Гости видят порядок, а подготовка остаётся за кадром.</p>
-              <button class="btn btn--primary" type="button" data-fill-event="Деловое мероприятие">Обсудить деловой формат</button>
+              <button class="btn btn--primary" type="button" data-open-form>Обсудить деловой формат</button>
             </div>
             <div class="flow__media">
-              <div class="flow__gallery flow__gallery--business" role="img" aria-label="Место для фотографий">
-                <div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div>
+              <div class="flow__gallery flow__gallery--business" role="img" aria-label="Фото деловых мероприятий: конференция, выставка, панельная сессия, кофе-брейк">
+                <div class="flow__cell"><img src="images/photos/business-1.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/business-2.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/business-3.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/business-4.jpg" alt="" loading="lazy"></div>
               </div>
               <div class="flow__tags"><span class="flow__tag">Выставка</span><span class="flow__tag">Форум</span><span class="flow__tag">Конференция</span><span class="flow__tag">Деловая сессия</span></div>
             </div>
@@ -1433,11 +1435,11 @@
               <h2 class="flow__title">Официальный день по регламенту</h2>
               <p class="flow__accent">юбилей, корпоратив, закрытая встреча</p>
               <p class="flow__lead">Держим посадку, сцену и переходы. Юбилей банка, корпоратив или отраслевая встреча идут по программе, без пауз, которые приходится заполнять на ходу.</p>
-              <button class="btn btn--primary" type="button" data-fill-event="Корпоратив">Обсудить корпоратив</button>
+              <button class="btn btn--primary" type="button" data-open-form>Обсудить корпоратив</button>
             </div>
             <div class="flow__media">
-              <div class="flow__gallery flow__gallery--corp" role="img" aria-label="Место для фотографий">
-                <div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div>
+              <div class="flow__gallery flow__gallery--corp" role="img" aria-label="Фото корпоративных мероприятий: банкет, награждение, праздник команды, уборка зала">
+                <div class="flow__cell"><img src="images/photos/corp-1.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/corp-2.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/corp-3.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/corp-4.jpg" alt="" loading="lazy"></div>
               </div>
               <div class="flow__tags"><span class="flow__tag">Корпоратив</span><span class="flow__tag">Юбилей</span><span class="flow__tag">Клининг</span><span class="flow__tag">Награждение</span></div>
             </div>
@@ -1447,11 +1449,11 @@
               <h2 class="flow__title">Вечер для своих</h2>
               <p class="flow__accent">спокойный ход, без лишней суеты</p>
               <p class="flow__lead">Собираем частный праздник заранее: встречу гостей, свет, музыку и паузы в программе. Вы остаётесь с близкими, а тайминг и мелочи держим мы.</p>
-              <button class="btn btn--primary" type="button" data-fill-event="Частный праздник">Обсудить частный вечер</button>
+              <button class="btn btn--primary" type="button" data-open-form>Обсудить частный вечер</button>
             </div>
             <div class="flow__media">
-              <div class="flow__gallery flow__gallery--private" role="img" aria-label="Место для фотографий">
-                <div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div>
+              <div class="flow__gallery flow__gallery--private" role="img" aria-label="Фото частных праздников: день рождения, сервированный стол, ужин вдвоём, живая музыка, вечер на террасе">
+                <div class="flow__cell"><img src="images/photos/private-1.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/private-2.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/private-3.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/private-4.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/private-5.jpg" alt="" loading="lazy"></div>
               </div>
               <div class="flow__tags"><span class="flow__tag">День рождения</span><span class="flow__tag">Годовщина</span><span class="flow__tag">Ужин</span><span class="flow__tag">Встреча</span></div>
             </div>
@@ -1461,11 +1463,11 @@
               <h2 class="flow__title">Площадка живёт весь день</h2>
               <p class="flow__accent">фестиваль по зонам, а не одним залом</p>
               <p class="flow__lead">Вход, сцена, точки программы и переход между ними. Потоки гостей не смешиваются, а расписание держится до закрытия площадки.</p>
-              <button class="btn btn--primary" type="button" data-fill-event="Фестиваль">Обсудить фестиваль</button>
+              <button class="btn btn--primary" type="button" data-open-form>Обсудить фестиваль</button>
             </div>
             <div class="flow__media">
-              <div class="flow__gallery flow__gallery--fest" role="img" aria-label="Место для фотографий">
-                <div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div>
+              <div class="flow__gallery flow__gallery--fest" role="img" aria-label="Фото фестивалей: главная сцена, фуд-корт, мастер-классы, площадь с зонами">
+                <div class="flow__cell"><img src="images/photos/fest-1.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/fest-2.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/fest-3.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/fest-4.jpg" alt="" loading="lazy"></div>
               </div>
               <div class="flow__tags"><span class="flow__tag">Фестиваль</span><span class="flow__tag">Городская площадка</span><span class="flow__tag">Несколько зон</span><span class="flow__tag">Открытый формат</span></div>
             </div>
@@ -1475,11 +1477,11 @@
               <h2 class="flow__title">День, который идёт своим ритмом</h2>
               <p class="flow__accent">вы в празднике, не в расписании</p>
               <p class="flow__lead">От сборов до последнего танца собираем выходы, паузы и свет так, чтобы день не торопил вас. Гости видят праздник, а не подготовку.</p>
-              <button class="btn btn--primary" type="button" data-fill-event="Свадьба">Обсудить свадьбу</button>
+              <button class="btn btn--primary" type="button" data-open-form>Обсудить свадьбу</button>
             </div>
             <div class="flow__media">
-              <div class="flow__gallery flow__gallery--wed" role="img" aria-label="Место для фотографий">
-                <div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div>
+              <div class="flow__gallery flow__gallery--wed" role="img" aria-label="Фото свадеб: выход пары, обмен кольцами, банкетный стол, первый танец">
+                <div class="flow__cell"><img src="images/photos/wed-1.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/wed-2.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/wed-3.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/wed-4.jpg" alt="" loading="lazy"></div>
               </div>
               <div class="flow__tags"><span class="flow__tag">Церемония</span><span class="flow__tag">Банкет</span><span class="flow__tag">Камерная свадьба</span><span class="flow__tag">Вторые сутки</span></div>
             </div>
@@ -1489,11 +1491,11 @@
               <h2 class="flow__title">Формат собираем под вас</h2>
               <p class="flow__accent">если готового сценария нет</p>
               <p class="flow__lead">Расскажите, какой день нужен. Из задачи, гостей и места соберём ход: что происходит сначала, где пауза и чем день заканчивается.</p>
-              <button class="btn btn--primary" type="button" data-fill-event="Свой формат">Описать свой формат</button>
+              <button class="btn btn--primary" type="button" data-open-form>Описать свой формат</button>
             </div>
             <div class="flow__media">
-              <div class="flow__gallery flow__gallery--own" role="img" aria-label="Место для фотографий">
-                <div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div><div class="flow__cell"></div>
+              <div class="flow__gallery flow__gallery--own" role="img" aria-label="Фото мероприятий своего формата: планирование, ужин в лофте, выезд на природу, арт-инсталляция">
+                <div class="flow__cell"><img src="images/photos/own-1.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/own-2.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/own-3.jpg" alt="" loading="lazy"></div><div class="flow__cell"><img src="images/photos/own-4.jpg" alt="" loading="lazy"></div>
               </div>
               <div class="flow__tags"><span class="flow__tag">Идея с нуля</span><span class="flow__tag">Несколько дней</span><span class="flow__tag">Закрытый формат</span><span class="flow__tag">Смешанная программа</span></div>
             </div>
@@ -1519,40 +1521,40 @@
           </div>
           <div>
             <ol class="timing__track" id="track-business" role="tabpanel" aria-labelledby="time-business">
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">09:00–10:00</b><span class="timing__dur">1 час</span></div><h3>Регистрация</h3><p>Бейджи, гардероб и welcome-зона</p></li>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">10:00–13:00</b><span class="timing__dur">3 часа</span></div><h3>Деловая программа</h3><p>Сессии, стенды и выступления на сцене</p></li>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">13:00–14:30</b><span class="timing__dur">1,5 часа</span></div><h3>Пауза</h3><p>Обед и короткие встречи между блоками</p></li>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">14:30–18:00</b><span class="timing__dur">3,5 часа</span></div><h3>Закрытие дня</h3><p>Переговоры, финальная сессия и сбор площадки</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-business-1.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">09:00–10:00</b><span class="timing__dur">1 час</span></div><h3>Регистрация</h3><p>Бейджи, гардероб и welcome-зона</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-business-2.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">10:00–13:00</b><span class="timing__dur">3 часа</span></div><h3>Деловая программа</h3><p>Сессии, стенды и выступления на сцене</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-business-3.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">13:00–14:30</b><span class="timing__dur">1,5 часа</span></div><h3>Пауза</h3><p>Обед и короткие встречи между блоками</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-business-4.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">14:30–18:00</b><span class="timing__dur">3,5 часа</span></div><h3>Закрытие дня</h3><p>Переговоры, финальная сессия и сбор площадки</p></li>
             </ol>
             <ol class="timing__track" id="track-corp" role="tabpanel" aria-labelledby="time-corp" hidden>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">16:00–16:40</b><span class="timing__dur">40 мин</span></div><h3>Сбор</h3><p>Встреча гостей и рассадка по регламенту</p></li>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">16:40–18:00</b><span class="timing__dur">1 ч 20 мин</span></div><h3>Официальная часть</h3><p>Приветствие, юбилей или награждение</p></li>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">18:00–19:30</b><span class="timing__dur">1,5 часа</span></div><h3>Ужин</h3><p>Подача идёт по собранному ходу</p></li>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">19:30–22:00</b><span class="timing__dur">2,5 часа</span></div><h3>Команда вместе</h3><p>Общение после официальной части</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-corp-1.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">16:00–16:40</b><span class="timing__dur">40 мин</span></div><h3>Сбор</h3><p>Встреча гостей и рассадка по регламенту</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-corp-2.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">16:40–18:00</b><span class="timing__dur">1 ч 20 мин</span></div><h3>Официальная часть</h3><p>Приветствие, юбилей или награждение</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-corp-3.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">18:00–19:30</b><span class="timing__dur">1,5 часа</span></div><h3>Ужин</h3><p>Подача идёт по собранному ходу</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-corp-4.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">19:30–22:00</b><span class="timing__dur">2,5 часа</span></div><h3>Команда вместе</h3><p>Общение после официальной части</p></li>
             </ol>
             <ol class="timing__track" id="track-private" role="tabpanel" aria-labelledby="time-private" hidden>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">18:00–18:40</b><span class="timing__dur">40 мин</span></div><h3>Встреча</h3><p>Гости заходят, свет и музыка уже собраны</p></li>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">18:40–20:30</b><span class="timing__dur">1 ч 50 мин</span></div><h3>Ужин</h3><p>Посадка и подача идут по заранее собранному ходу</p></li>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">20:30–22:00</b><span class="timing__dur">1,5 часа</span></div><h3>Программа</h3><p>Музыка и паузы, вечер идёт своим ритмом</p></li>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">22:00–23:00</b><span class="timing__dur">1 час</span></div><h3>Финал</h3><p>Спокойное завершение, организацию держим мы</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-private-1.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">18:00–18:40</b><span class="timing__dur">40 мин</span></div><h3>Встреча</h3><p>Гости заходят, свет и музыка уже собраны</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-private-2.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">18:40–20:30</b><span class="timing__dur">1 ч 50 мин</span></div><h3>Ужин</h3><p>Посадка и подача идут по заранее собранному ходу</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-private-3.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">20:30–22:00</b><span class="timing__dur">1,5 часа</span></div><h3>Программа</h3><p>Музыка и паузы, вечер идёт своим ритмом</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-private-4.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">22:00–23:00</b><span class="timing__dur">1 час</span></div><h3>Финал</h3><p>Спокойное завершение, организацию держим мы</p></li>
             </ol>
             <ol class="timing__track" id="track-fest" role="tabpanel" aria-labelledby="time-fest" hidden>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">11:00–12:00</b><span class="timing__dur">1 час</span></div><h3>Открытие</h3><p>Вход, навигация по зонам и старт площадки</p></li>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">12:00–16:00</b><span class="timing__dur">4 часа</span></div><h3>Дневная программа</h3><p>Сцены и точки идут параллельно</p></li>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">16:00–19:00</b><span class="timing__dur">3 часа</span></div><h3>Главный блок</h3><p>Ключевые выходы и пик площадки</p></li>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">19:00–21:00</b><span class="timing__dur">2 часа</span></div><h3>Закрытие</h3><p>Финал программы и сбор гостей</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-fest-1.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">11:00–12:00</b><span class="timing__dur">1 час</span></div><h3>Открытие</h3><p>Вход, навигация по зонам и старт площадки</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-fest-2.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">12:00–16:00</b><span class="timing__dur">4 часа</span></div><h3>Дневная программа</h3><p>Сцены и точки идут параллельно</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-fest-3.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">16:00–19:00</b><span class="timing__dur">3 часа</span></div><h3>Главный блок</h3><p>Ключевые выходы и пик площадки</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-fest-4.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">19:00–21:00</b><span class="timing__dur">2 часа</span></div><h3>Закрытие</h3><p>Финал программы и сбор гостей</p></li>
             </ol>
             <ol class="timing__track" id="track-wed" role="tabpanel" aria-labelledby="time-wed" hidden>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">14:00–15:30</b><span class="timing__dur">1,5 часа</span></div><h3>Церемония</h3><p>Выход, пауза и переход к празднику</p></li>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">15:30–18:30</b><span class="timing__dur">3 часа</span></div><h3>Банкет</h3><p>Посадка и подача идут своим ритмом</p></li>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">18:30–22:00</b><span class="timing__dur">3,5 часа</span></div><h3>Вечер</h3><p>Танцы и паузы между ними</p></li>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">22:00–23:30</b><span class="timing__dur">1,5 часа</span></div><h3>Финал</h3><p>Завершение дня, сборы берём на себя</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-wed-1.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">14:00–15:30</b><span class="timing__dur">1,5 часа</span></div><h3>Церемония</h3><p>Выход, пауза и переход к празднику</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-wed-2.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">15:30–18:30</b><span class="timing__dur">3 часа</span></div><h3>Банкет</h3><p>Посадка и подача идут своим ритмом</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-wed-3.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">18:30–22:00</b><span class="timing__dur">3,5 часа</span></div><h3>Вечер</h3><p>Танцы и паузы между ними</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-wed-4.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">22:00–23:30</b><span class="timing__dur">1,5 часа</span></div><h3>Финал</h3><p>Завершение дня, сборы берём на себя</p></li>
             </ol>
             <ol class="timing__track" id="track-own" role="tabpanel" aria-labelledby="time-own" hidden>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">Старт</b><span class="timing__dur">по задаче</span></div><h3>Встреча</h3><p>Вход собираем под этот день</p></li>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">Основная часть</b><span class="timing__dur">по задаче</span></div><h3>Программа</h3><p>Сцена, посадка или зоны — как решите вы</p></li>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">Пауза</b><span class="timing__dur">по задаче</span></div><h3>Передышка</h3><p>Место, где день выдыхает</p></li>
-              <li class="timing__step"><div class="timing__photo" aria-hidden="true"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">Финал</b><span class="timing__dur">по задаче</span></div><h3>Завершение</h3><p>Чем день заканчивается, фиксируем заранее</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-own-1.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">Старт</b><span class="timing__dur">по задаче</span></div><h3>Встреча</h3><p>Вход собираем под этот день</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-own-2.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">Основная часть</b><span class="timing__dur">по задаче</span></div><h3>Программа</h3><p>Сцена, посадка или зоны — как решите вы</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-own-3.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">Пауза</b><span class="timing__dur">по задаче</span></div><h3>Передышка</h3><p>Место, где день выдыхает</p></li>
+              <li class="timing__step"><div class="timing__photo" aria-hidden="true"><img src="images/photos/t-own-4.jpg" alt="" loading="lazy"></div><div class="timing__mark"><span class="timing__dot" aria-hidden="true"></span><b class="timing__range">Финал</b><span class="timing__dur">по задаче</span></div><h3>Завершение</h3><p>Чем день заканчивается, фиксируем заранее</p></li>
             </ol>
             <p class="timing__note">Длительность и паузы сдвигаем под задачу.</p>
           </div>
@@ -1659,8 +1661,7 @@
           muted
           loop
           playsinline
-          autoplay
-          preload="auto"
+          preload="none"
         ></video>
       </div>
       <div class="footer__row">
@@ -1854,9 +1855,11 @@
       byeCtx.globalCompositeOperation = "source-over";
     }
 
+    let byeVisible = false;
+
     function tickBye() {
       paintBye();
-      if (!byeStill.matches && !document.hidden) {
+      if (byeVisible && !byeStill.matches && !document.hidden) {
         byePlaying = true;
         requestAnimationFrame(tickBye);
       } else {
@@ -1866,6 +1869,10 @@
 
     function playBye() {
       byeVideo.muted = true;
+      if (!byeVisible) {
+        byeVideo.pause();
+        return;
+      }
       if (byeStill.matches) {
         byeVideo.pause();
         paintBye();
@@ -1884,28 +1891,29 @@
     byeVideo.addEventListener("loadeddata", playBye);
     document.fonts.ready.then(layoutBye);
     new ResizeObserver(layoutBye).observe(bye);
+    new IntersectionObserver((entries) => {
+      byeVisible = entries[0].isIntersecting;
+      playBye();
+    }, { rootMargin: "200px 0px" }).observe(bye);
+
+    const heroVideo = document.querySelector(".hero__video");
+    new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        heroVideo.play().catch(() => {});
+      } else {
+        heroVideo.pause();
+      }
+    }).observe(heroVideo);
+
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) playBye();
     });
 
-    document.querySelectorAll("[data-fill-event]").forEach((button) => {
+    document.querySelectorAll("[data-open-form]").forEach((button) => {
       button.addEventListener("click", () => {
-        const input = requestForm.querySelector("[name='event']");
-        requestForm.querySelector(".hero__form-fields").hidden = false;
-        requestForm.querySelector(".hero__form-success").hidden = true;
-        input.value = button.getAttribute("data-fill-event");
         window.eventScrollTo(requestForm);
-        input.focus({ preventScroll: true });
       });
     });
-
-    const presetEvent = new URLSearchParams(location.search).get("event");
-    if (presetEvent) {
-      const input = requestForm.querySelector("[name='event']");
-      requestForm.querySelector(".hero__form-fields").hidden = false;
-      requestForm.querySelector(".hero__form-success").hidden = true;
-      input.value = presetEvent;
-    }
   </script>
 </body>
 </html>
