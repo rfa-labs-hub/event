@@ -25,6 +25,7 @@
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (form.getAttribute("data-busy") === "1") return;
       error.hidden = true;
       var url = endpoint();
       if (!url) {
@@ -42,18 +43,22 @@
       if (options.event) payload.event = value(form, "event");
       if (options.messenger) payload.messenger = value(form, "messenger");
 
-      button.disabled = true;
-      button.textContent = "Отправляем…";
-      fetch(url, {
+      form.setAttribute("data-busy", "1");
+      var request = fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      }).then(function (response) {
+        body: JSON.stringify(payload),
+        mode: "cors",
+        credentials: "omit",
+        cache: "no-store"
+      });
+      button.textContent = "Отправляем…";
+      request.then(function (response) {
         if (!response.ok) throw new Error("status");
         body.hidden = true;
         success.hidden = false;
       }).catch(function () {
-        button.disabled = false;
+        form.removeAttribute("data-busy");
         button.textContent = buttonText;
         showError(error, "Не получилось отправить. Позвоните " + phone + ".");
       });
