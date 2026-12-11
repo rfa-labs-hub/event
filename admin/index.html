@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <script>
+    if (/\/admin$/.test(location.pathname)) location.replace(location.pathname + "/" + location.search + location.hash);
+  </script>
+  <base href="./">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Сайт — Событие</title>
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #ECECE6;
+      color: #2A3031;
+      font-family: Manrope, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: #E10B32; }
+    [hidden] { display: none !important; }
+    .gate {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .gate__card, .panel {
+      width: min(440px, 100%);
+      background: #fff;
+      padding: 28px;
+    }
+    .logo { height: 56px; width: auto; }
+    h1 {
+      margin: 18px 0 0;
+      font-family: Unbounded, sans-serif;
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: #1A1A1A;
+    }
+    .lead { margin: 12px 0 0; }
+    .field { display: block; margin-top: 18px; font-weight: 700; }
+    .field input, .field textarea {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      min-height: 48px;
+      padding: 10px 12px;
+      border: 1px solid #D5D3CC;
+      background: #fff;
+      font-weight: 500;
+    }
+    .field textarea { min-height: 88px; resize: vertical; }
+    .field input[readonly] { color: #5C6364; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      margin-top: 18px;
+      padding: 0 18px;
+      border: 0;
+      background: #E10B32;
+      color: #fff;
+      font-weight: 700;
+    }
+    .btn:hover { background: #c40a2b; }
+    .btn:disabled { opacity: 0.6; cursor: wait; }
+    .btn--ghost { background: #ECECE6; color: #2A3031; }
+    .btn--ghost:hover { background: #D9D7D0; }
+    .flash { margin: 16px 0 0; font-weight: 700; }
+    .flash:empty { display: none; }
+    .flash--bad { color: #E10B32; }
+    .flash--ok { color: #1A1A1A; }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 20px;
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 22px 0;
+    }
+    .top__brand { display: flex; align-items: center; gap: 14px; margin-right: auto; }
+    .top__brand h1 { margin: 0; font-size: 26px; }
+    .top__meta { margin: 0; font-size: 14px; }
+    .top .btn { margin-top: 0; }
+    .linkish {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 14px;
+      border: 0;
+      background: transparent;
+      color: #2A3031;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto 64px; }
+    .card { background: #fff; padding: 22px; }
+    .sections, .formats { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; }
+    .sections { margin-bottom: 14px; }
+    .sections button, .formats button {
+      min-height: 44px;
+      padding: 0 14px;
+      border: 0;
+      background: transparent;
+      color: #2A3031;
+      font-weight: 700;
+    }
+    .sections button[aria-selected="true"] { color: #E10B32; box-shadow: inset 0 -2px 0 #E10B32; }
+    .formats { margin-top: 16px; }
+    .formats button[aria-selected="true"] { background: #ECECE6; }
+    .section-lead { margin: 8px 0 0; max-width: 40em; }
+    .toolbar, .savebar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .toolbar { margin-top: 4px; }
+    .toolbar .btn, .savebar .btn { margin-top: 0; }
+    .savebar { margin-top: 16px; }
+    .savebar .hint { margin: 0; }
+    .editor { margin-top: 8px; }
+    .editor__grid, .task { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+    .page-copy { margin-top: 8px; }
+    .page-copy summary { cursor: pointer; font-weight: 700; }
+    .step-list { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+    .step {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #D5D3CC;
+    }
+    .step__photo { height: 120px; }
+    .step__photo .shot { height: 120px; }
+    .cards--single { grid-template-columns: 220px; }
+    .cards--single .cell { height: 300px; }
+    .task { margin-top: 8px; padding-top: 8px; border-top: 1px solid #ECECE6; }
+    .mini {
+      min-height: 36px;
+      margin-top: 8px;
+      padding: 0 10px;
+      border: 0;
+      background: transparent;
+      color: #E10B32;
+      font-weight: 700;
+    }
+    .password { margin-top: 18px; }
+    .password summary { cursor: pointer; font-weight: 700; }
+    .password__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .mosaic, .cards { margin-top: 16px; }
+    .mosaic { display: grid; gap: 8px; height: 460px; overflow: hidden; }
+    .mosaic[data-layout="business"] { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1.45fr 1fr; }
+    .mosaic[data-layout="business"] .cell:nth-child(1) { grid-column: 1 / -1; }
+    .mosaic[data-layout="corp"] { grid-template-columns: 0.82fr 1.4fr; grid-template-rows: 1fr 1fr 1fr; }
+    .mosaic[data-layout="corp"] .cell:nth-child(1) { grid-column: 2; grid-row: 1 / span 3; }
+    .mosaic[data-layout="private"] { grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: 1.15fr 0.85fr 1fr; }
+    .mosaic[data-layout="private"] .cell:nth-child(1) { grid-column: 1; grid-row: 1 / span 3; }
+    .mosaic[data-layout="private"] .cell:nth-child(2) { grid-column: 2 / span 2; grid-row: 1; }
+    .mosaic[data-layout="private"] .cell:nth-child(3) { grid-column: 2; grid-row: 2; }
+    .mosaic[data-layout="private"] .cell:nth-child(4) { grid-column: 3; grid-row: 2; }
+    .mosaic[data-layout="private"] .cell:nth-child(5) { grid-column: 2 / span 2; grid-row: 3; }
+    .mosaic[data-layout="fest"],
+    .mosaic[data-layout="plain"] { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    .mosaic[data-layout="wed"] { grid-template-columns: 1.15fr 0.85fr; grid-template-rows: 1.15fr 1fr 0.72fr; }
+    .mosaic[data-layout="wed"] .cell:nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
+    .mosaic[data-layout="wed"] .cell:nth-child(4) { grid-column: 1 / -1; grid-row: 3; }
+    .mosaic[data-layout="own"] { grid-template-columns: 1fr 1fr 1.15fr; grid-template-rows: 1fr 1.15fr; }
+    .mosaic[data-layout="own"] .cell:nth-child(1) { grid-column: 1 / span 2; grid-row: 1; }
+    .mosaic[data-layout="own"] .cell:nth-child(2) { grid-column: 3; grid-row: 1 / span 2; }
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .cards--portrait { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .cards .cell { height: 150px; }
+    .cards--portrait .cell { height: 250px; }
+    .cell { position: relative; min-width: 0; min-height: 0; height: 100%; }
+    .shot {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      background: #D9D7D0;
+      color: #fff;
+      text-align: left;
+    }
+    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .shot__label, .shot__action, .undo { position: absolute; z-index: 1; }
+    .shot__label {
+      left: 0; right: 0; bottom: 0;
+      padding: 28px 10px 10px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .shot__action, .undo {
+      top: 8px;
+      min-height: 32px;
+      padding: 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .shot__action { right: 8px; background: #E10B32; }
+    .undo {
+      left: 8px;
+      border: 0;
+      background: #fff;
+      color: #1A1A1A;
+    }
+    .cell.is-over .shot { outline: 3px solid #E10B32; }
+    .shot:focus-visible, .undo:focus-visible, .btn:focus-visible, .sections button:focus-visible, .formats button:focus-visible {
+      outline: 2px solid #E10B32;
+      outline-offset: 3px;
+    }
+    .hint { margin: 14px 0 0; color: #5C6364; font-size: 14px; }
+    .modal[hidden] { display: none !important; }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(26, 26, 26, 0.55);
+    }
+    .modal--key { z-index: 40; }
+    .modal__card {
+      width: min(560px, 100%);
+      max-height: calc(100vh - 32px);
+      overflow: auto;
+      background: #fff;
+      padding: 22px;
+    }
+    .modal__card h2 {
+      margin: 0;
+      font-family: Unbounded, sans-serif;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+    .modal__frame { margin-top: 14px; background: #D9D7D0; overflow: hidden; }
+    .modal__frame[data-frame="wide"] { aspect-ratio: 16 / 9; }
+    .modal__frame[data-frame="tall"] { aspect-ratio: 3 / 4; max-width: 320px; }
+    .modal__frame[data-frame="photo"] { aspect-ratio: 4 / 3; }
+    .modal__frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .modal__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .modal__actions .btn { margin-top: 16px; }
+    .modal__error { color: #E10B32; font-weight: 700; }
+    .steps { margin: 10px 0 0; padding-left: 18px; }
+    .steps li + li { margin-top: 6px; }
+    .repo-line { margin: 12px 0 0; font-weight: 700; }
+    #file {
+      position: fixed;
+      left: -10000px;
+      top: 0;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      opacity: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    @media (max-width: 800px) {
+      .password__row, .cards, .cards--portrait, .cards--single, .editor__grid, .task, .step { grid-template-columns: 1fr; }
+      .mosaic { display: flex; flex-direction: column; height: auto; }
+      .mosaic .cell { height: 210px; grid-column: auto !important; grid-row: auto !important; }
+      .cards .cell, .cards--portrait .cell { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="gate" id="gate">
+    <div class="gate__card">
+      <img class="logo" src="../images/logo-nav.png" alt="Событие">
+      <h1>Фото и тексты</h1>
+      <p class="lead">Войдите паролем аккаунта admin.</p>
+      <form id="login-form">
+        <label class="field">Аккаунт
+          <input type="text" name="username" value="admin" autocomplete="username" readonly>
+        </label>
+        <label class="field">Пароль
+          <input id="login-password" type="password" name="password" autocomplete="current-password" required autofocus>
+        </label>
+        <button class="btn" type="submit">Войти</button>
+      </form>
+      <p class="flash flash--bad" id="login-error" hidden></p>
+    </div>
+  </main>
+
+  <div id="app" hidden>
+    <header class="top">
+      <div class="top__brand">
+        <img class="logo" src="../images/logo-nav.png" alt="">
+        <div>
+          <h1>Фото и тексты</h1>
+          <p class="top__meta">Вы вошли как admin</p>
+        </div>
+      </div>
+      <a class="linkish" href="../index.html" target="_blank" rel="noopener">Открыть сайт</a>
+      <button class="btn btn--ghost" type="button" id="logout">Выйти</button>
+    </header>
+    <main class="wrap">
+      <p class="flash" id="status" role="status"></p>
+      <div class="card" id="work">
+        <div class="sections" role="tablist" aria-label="Раздел">
+          <button type="button" role="tab" aria-selected="true" data-section="gallery">Мероприятия</button>
+          <button type="button" role="tab" aria-selected="false" data-section="timing">Расписание</button>
+          <button type="button" role="tab" aria-selected="false" data-section="staff">Персонал</button>
+        </div>
+        <p class="section-lead" id="section-lead"></p>
+        <p><a id="section-link" href="../index.html#how" target="_blank" rel="noopener">Открыть блок на сайте</a></p>
+        <div class="toolbar" id="toolbar"></div>
+        <div class="formats" role="tablist" aria-label="Формат" id="formats"></div>
+        <div id="editor"></div>
+        <div id="board"></div>
+        <p class="hint">Нажмите «Заменить» и выберите фото с компьютера или телефона. Можно перетащить файл прямо на карточку. На сайте кадр обрезается по рамке, поэтому главное лучше держать в центре. Фото сохраняется сразу, а текст и состав — кнопкой «Поставить на сайт».</p>
+        <div class="savebar">
+          <button class="btn" type="button" id="save-content">Поставить на сайт</button>
+          <p class="hint" id="save-note">Тексты и состав появятся у посетителей примерно через минуту.</p>
+        </div>
+        <details class="password">
+          <summary>Сменить мой пароль</summary>
+          <form id="password-form">
+            <div class="password__row">
+              <label class="field">Текущий пароль
+                <input type="password" name="current" autocomplete="current-password" required>
+              </label>
+              <label class="field">Новый пароль
+                <input type="password" name="next" autocomplete="new-password" minlength="8" required>
+              </label>
+              <label class="field">Новый ещё раз
+                <input type="password" name="again" autocomplete="new-password" minlength="8" required>
+              </label>
+            </div>
+            <button class="btn" type="submit">Сохранить пароль</button>
+            <button class="btn btn--ghost" type="button" id="forget-key" hidden>Забыть ключ GitHub</button>
+          </form>
+        </details>
+      </div>
+    </main>
+  </div>
+
+  <input id="file" type="file" tabindex="-1" aria-hidden="true" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp,.heic">
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title">Поставить это фото?</h2>
+      <p id="modal-text"></p>
+      <div class="modal__frame" id="modal-frame"><img id="modal-img" alt=""></div>
+      <p class="hint">Так кадр будет выглядеть на сайте. Края обрезаются по рамке.</p>
+      <div class="modal__actions">
+        <button class="btn" type="button" id="modal-save">Поставить на сайт</button>
+        <button class="btn btn--ghost" type="button" id="modal-other">Выбрать другое</button>
+        <button class="btn btn--ghost" type="button" id="modal-cancel">Отмена</button>
+      </div>
+      <p class="modal__error" id="modal-error" hidden></p>
+    </div>
+  </div>
+
+  <div class="modal" id="confirm" hidden>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Удалить?</h2>
+      <p id="confirm-text"></p>
+      <div class="modal__actions">
+        <button class="btn" type="button" id="confirm-yes">Удалить</button>
+        <button class="btn btn--ghost" type="button" id="confirm-no">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal modal--key" id="key-modal" hidden>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="key-title">
+      <h2 id="key-title">Ключ GitHub</h2>
+      <p>Панель открывается по адресу сайта и <b>/admin</b>, в том числе на своём домене. Чтобы посетители увидели новое фото, один раз вставьте ключ GitHub: Settings → Developer settings → Personal access tokens → Fine-grained tokens, для этого репозитория включите Contents: Read and write.</p>
+      <p class="repo-line" id="key-repo" hidden></p>
+      <form id="key-form">
+        <div id="key-repo-fields">
+          <label class="field">Владелец
+            <input name="owner" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="field">Репозиторий
+            <input name="repo" autocomplete="off" spellcheck="false">
+          </label>
+          <label class="field">Ветка
+            <input name="branch" autocomplete="off" spellcheck="false" placeholder="main">
+          </label>
+        </div>
+        <label class="field">Ключ
+          <input name="token" type="password" autocomplete="off" spellcheck="false" required>
+        </label>
+        <div class="modal__actions">
+          <button class="btn" type="submit" id="key-save">Записать фото</button>
+          <button class="btn btn--ghost" type="button" id="key-other" hidden>Указать другой репозиторий</button>
+          <button class="btn btn--ghost" type="button" id="key-cancel">Отмена</button>
+        </div>
+      </form>
+      <p class="hint">Ключ остаётся в этом браузере и на сайт не записывается.</p>
+      <p class="modal__error" id="key-error" hidden></p>
+    </div>
+  </div>
+
+  <script src="../content.js?v=5"></script>
+  <script src="config.js?v=5"></script>
+  <script src="admin.js?v=7"></script>
+</body>
+</html>

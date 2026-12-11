@@ -300,6 +300,23 @@
       line-height: 1.45;
     }
 
+    .hero__form-error,
+    .invite__error {
+      margin-top: 12px;
+      color: #E10B32;
+      font-family: var(--font-text);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .lead-trap {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
     .hero__video {
       transform-origin: center center;
       animation: hero-video 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -665,7 +682,8 @@
       grid-row: 3;
     }
 
-    .flow__gallery--fest {
+    .flow__gallery--fest,
+    .flow__gallery--plain {
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
     }
@@ -1397,8 +1415,10 @@
             <input type="checkbox" name="consent" required>
             <span>Я согласен на обработку данных, чтобы со мной связались. <a href="policy.html">Политика</a></span>
           </label>
+          <label class="lead-trap" aria-hidden="true">Компания<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
           <button type="submit" class="btn btn--primary">Оставить заявку</button>
         </div>
+        <p class="hero__form-error" hidden></p>
         <p class="hero__form-success" hidden>Спасибо. Мы свяжемся с вами.</p>
       </form>
 <!--/cms:hero-form-->
@@ -1641,7 +1661,9 @@
             <input type="checkbox" name="consent" required>
             <span>Я согласен на обработку данных, чтобы со мной связались. <a href="policy.html">Политика</a></span>
           </label>
+          <label class="lead-trap" aria-hidden="true">Компания<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
           <button type="submit" class="btn btn--primary invite__submit">Отправить заявку</button>
+          <p class="invite__error" hidden></p>
         </div>
         <p class="invite__success" hidden>Спасибо. Мы свяжемся с вами.</p>
       </form>
@@ -1698,6 +1720,8 @@
     </div>
 <!--/cms:cookie-->
   </div>
+  <script src="lead-config.js"></script>
+  <script src="lead.js"></script>
   <script src="cookies.js"></script>
   <script src="scroll.js"></script>
   <script>
@@ -1714,20 +1738,6 @@
         window.eventScrollTo(requestForm);
         requestForm.querySelector("input").focus({ preventScroll: true });
       });
-    });
-
-    requestForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      requestForm.querySelector(".hero__form-fields").hidden = true;
-      requestForm.querySelector(".hero__form-success").hidden = false;
-    });
-
-    const bottomForm = document.querySelector("#bottom-request");
-
-    bottomForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      bottomForm.querySelector(".invite__body").hidden = true;
-      bottomForm.querySelector(".invite__success").hidden = false;
     });
 
     const formatTabs = document.querySelectorAll(".flow__tab");
