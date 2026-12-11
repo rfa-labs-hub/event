@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="cookies.css">
+  <link rel="stylesheet" href="cookies.css?v=2">
   <script>
     if (location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       var nav = performance.getEntriesByType("navigation")[0];
@@ -224,6 +224,7 @@
     }
 
     .hero__form {
+      position: relative;
       width: 100%;
       padding: 22px 22px 20px;
       background: #fff;
@@ -311,10 +312,16 @@
 
     .lead-trap {
       position: absolute;
-      left: -10000px;
       width: 1px;
       height: 1px;
+      margin: -1px;
+      padding: 0;
       overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+      pointer-events: none;
     }
 
     .hero__video {
@@ -473,6 +480,10 @@
         width: auto;
         display: block;
         margin: 0 20px 28px;
+      }
+
+      .hero__field input {
+        font-size: 16px;
       }
     }
 
@@ -1106,6 +1117,7 @@
     }
 
     .invite__form {
+      position: relative;
       background: #fff;
       color: #2A3031;
       padding: 28px 24px 24px;
@@ -1415,7 +1427,7 @@
             <input type="checkbox" name="consent" required>
             <span>Я согласен на обработку данных, чтобы со мной связались. <a href="policy.html">Политика</a></span>
           </label>
-          <label class="lead-trap" aria-hidden="true">Компания<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+          <div class="lead-trap" aria-hidden="true"><input type="text" name="zxq_leave_blank" tabindex="-1" autocomplete="off"></div>
           <button type="submit" class="btn btn--primary">Оставить заявку</button>
         </div>
         <p class="hero__form-error" hidden></p>
@@ -1661,7 +1673,7 @@
             <input type="checkbox" name="consent" required>
             <span>Я согласен на обработку данных, чтобы со мной связались. <a href="policy.html">Политика</a></span>
           </label>
-          <label class="lead-trap" aria-hidden="true">Компания<input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+          <div class="lead-trap" aria-hidden="true"><input type="text" name="zxq_leave_blank" tabindex="-1" autocomplete="off"></div>
           <button type="submit" class="btn btn--primary invite__submit">Отправить заявку</button>
           <p class="invite__error" hidden></p>
         </div>
@@ -1720,8 +1732,8 @@
     </div>
 <!--/cms:cookie-->
   </div>
-  <script src="lead-config.js"></script>
-  <script src="lead.js"></script>
+  <script src="lead-config.js?v=2"></script>
+  <script src="lead.js?v=2"></script>
   <script src="cookies.js"></script>
   <script src="scroll.js"></script>
   <script>

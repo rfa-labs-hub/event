@@ -60,6 +60,18 @@
   color: #2A3031;
 }
 
+@media (max-width: 960px) {
+  .cookies:not([hidden]) {
+    top: 0;
+    right: 0;
+    bottom: auto;
+    left: 0;
+    border-top: 0;
+    border-right: 0;
+    border-left: 0;
+  }
+}
+
 @media (min-width: 961px) {
   .cookies:not([hidden]) {
     left: 24px;

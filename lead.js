@@ -37,7 +37,7 @@
         phone: value(form, "phone"),
         consent: !!(form.elements.namedItem("consent") && form.elements.namedItem("consent").checked),
         source: options.source,
-        company: value(form, "company")
+        company: value(form, "zxq_leave_blank")
       };
       if (options.event) payload.event = value(form, "event");
       if (options.messenger) payload.messenger = value(form, "messenger");
