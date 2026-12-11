@@ -49,8 +49,7 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
         mode: "cors",
-        credentials: "omit",
-        cache: "no-store"
+        credentials: "omit"
       });
       button.textContent = "Отправляем…";
       request.then(function (response) {
