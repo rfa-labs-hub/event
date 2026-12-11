@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="cookies.css?v=2">
+  <link rel="stylesheet" href="cookies.css?v=3">
   <script>
     if (location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       var nav = performance.getEntriesByType("navigation")[0];
@@ -76,6 +76,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      pointer-events: none;
     }
 
     .hero__shade {
@@ -433,7 +434,7 @@
         min-height: 0;
         padding-top: 100vh;
         padding-top: 100dvh;
-        overflow: hidden;
+        overflow: visible;
       }
 
       .hero__shade {
@@ -1427,7 +1428,7 @@
             <input type="checkbox" name="consent" required>
             <span>Я согласен на обработку данных, чтобы со мной связались. <a href="policy.html">Политика</a></span>
           </label>
-          <div class="lead-trap" aria-hidden="true"><input type="text" name="zxq_leave_blank" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="zxq_leave_blank" value="" autocomplete="off">
           <button type="submit" class="btn btn--primary">Оставить заявку</button>
         </div>
         <p class="hero__form-error" hidden></p>
@@ -1673,7 +1674,7 @@
             <input type="checkbox" name="consent" required>
             <span>Я согласен на обработку данных, чтобы со мной связались. <a href="policy.html">Политика</a></span>
           </label>
-          <div class="lead-trap" aria-hidden="true"><input type="text" name="zxq_leave_blank" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="zxq_leave_blank" value="" autocomplete="off">
           <button type="submit" class="btn btn--primary invite__submit">Отправить заявку</button>
           <p class="invite__error" hidden></p>
         </div>
@@ -1732,8 +1733,8 @@
     </div>
 <!--/cms:cookie-->
   </div>
-  <script src="lead-config.js?v=2"></script>
-  <script src="lead.js?v=2"></script>
+  <script src="lead-config.js?v=3"></script>
+  <script src="lead.js?v=3"></script>
   <script src="cookies.js"></script>
   <script src="scroll.js"></script>
   <script>
